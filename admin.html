@@ -2190,6 +2190,7 @@
       document.getElementById('newCatTitle').value = '';
       renderCategoriesList();
       showToast('✓ دسته‌بندی «' + title + '» اضافه شد');
+      sendPartialUpdate({ customCategories: appState.customCategories }, 0);
     }
 
     function renderCategoriesList() {
@@ -2212,6 +2213,19 @@
     function deleteCat(id) {
       appState.customCategories = appState.customCategories.filter(c => c.id !== id);
       renderCategoriesList();
+      showToast('دسته‌بندی حذف شد');
+      sendPartialUpdate({ customCategories: appState.customCategories }, 0);
+    }
+
+    function markDirty() {
+      const lEl = document.getElementById('inpLightStart');
+      const dEl = document.getElementById('inpDarkStart');
+      appState.schedule = {
+        lightStart: (lEl && lEl.value) ? lEl.value : '08:00',
+        darkStart: (dEl && dEl.value) ? dEl.value : '18:00'
+      };
+      showToast('⏰ زمان‌بندی روز و شب ذخیره شد');
+      sendPartialUpdate({ schedule: appState.schedule }, 30);
     }
 
     function setFontChoice(font, el) {
@@ -2342,6 +2356,7 @@
       appState.prices[newItem.id] = price;
       renderItems();
       showToast('✓ آیتم «' + title + '» با موفقیت افزوده شد');
+      sendPartialUpdate({ customItems: appState.customItems, prices: { [newItem.id]: price } }, 0);
     }
 
     // Targeted Partial Auto-Save Engine (100% Isolated Updates - High-Performance Coalescing Queue)

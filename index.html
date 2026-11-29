@@ -629,7 +629,10 @@
   /* ================= LUXURY ANIMATIONS: CATEGORIES, LINES & FLASHES ================= */
   .card-header h2, .cat-title {
     position: relative;
-    background: linear-gradient(90deg, var(--text-main) 0%, rgba(255,255,255,0.95) 50%, var(--text-main) 100%);
+    color: var(--text-main);
+  }
+  body.mode-dark .card-header h2, body.mode-dark .cat-title {
+    background: linear-gradient(90deg, var(--text-main) 0%, var(--accent) 50%, var(--text-main) 100%);
     background-size: 200% auto;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -925,6 +928,35 @@
 
   body.layout-two-page .menu-page.active-page {
     display: flex !important;
+  }
+
+  body.layout-two-page .card-block.espresso-block {
+    flex: 0 0 auto !important;
+    padding: 0.7vh 1.4vw !important;
+  }
+  body.layout-two-page .card-block.hot-block {
+    flex: 1 1 auto !important;
+    justify-content: flex-start !important;
+    padding: 0.7vh 1.4vw !important;
+  }
+  body.layout-two-page .card-block.tea-block {
+    flex: 0 0 auto !important;
+    padding: 0.65vh 1.4vw !important;
+    gap: 0.35vh !important;
+  }
+  body.layout-two-page .card-block.cold-block {
+    flex: 1 1 auto !important;
+    justify-content: flex-start !important;
+    padding: 0.7vh 1.4vw !important;
+  }
+  body.layout-two-page .hot-block td,
+  body.layout-two-page .cold-block td {
+    padding: 0.28vh 0.2vw !important;
+  }
+  body.layout-two-page .hot-block table,
+  body.layout-two-page .cold-block table {
+    flex: 1;
+    height: 100%;
   }
 
   /* Animations for Page Transitions */

@@ -1,5 +1,5 @@
 // Service Worker for Nadimi Coffee PWA & TV Menu
-const CACHE_NAME = 'nadimi-cafe-v7';
+const CACHE_NAME = 'nadimi-cafe-v8';
 const STATIC_ASSETS = [
   '/nadimi_logo_vector_hd.png',
   '/manifest.json?v=2',
