@@ -812,13 +812,12 @@
     position: fixed;
   }
 
-  /* ================= TWO-PAGE SLIDESHOW & TIMER PROGRESS ================= */
+  /* ================= TWO-PAGE SLIDESHOW TIMER PROGRESS BAR ================= */
   .tv-slide-indicator-bar {
     display: none;
-    flex-direction: column;
     align-items: center;
-    gap: 0.4vh;
-    margin-bottom: 0.8vh;
+    justify-content: center;
+    margin-bottom: 0.6vh;
     width: 100%;
     user-select: none;
   }
@@ -827,43 +826,11 @@
     display: flex;
   }
 
-  .slide-indicator-badge {
-    display: flex;
-    align-items: center;
-    gap: 0.8vw;
-    background: var(--card-bg);
-    border: 1px solid var(--card-border);
-    padding: 0.35vh 1.4vw;
-    border-radius: 20px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
-  }
-
-  .slide-dot {
-    width: 0.8vh;
-    height: 0.8vh;
-    border-radius: 50%;
-    background: rgba(150, 150, 150, 0.35);
-    transition: all 0.35s ease;
-  }
-
-  .slide-dot.active {
-    background: var(--accent);
-    transform: scale(1.4);
-    box-shadow: 0 0 10px var(--accent);
-  }
-
-  .slide-page-title {
-    font-size: 1.35vh;
-    font-weight: 900;
-    color: var(--text-main);
-    letter-spacing: 0.3px;
-  }
-
   .slide-progress-track {
-    width: 28vw;
-    height: 3px;
-    background: rgba(150, 150, 150, 0.18);
-    border-radius: 4px;
+    width: 100%;
+    height: 4px;
+    background: rgba(150, 150, 150, 0.22);
+    border-radius: 6px;
     overflow: hidden;
   }
 
@@ -871,8 +838,8 @@
     height: 100%;
     width: 0%;
     background: linear-gradient(90deg, var(--accent) 0%, rgba(255,255,255,0.9) 100%);
-    border-radius: 4px;
-    transition: width 0.1s linear;
+    border-radius: 6px;
+    transition: width 0.15s linear;
   }
 
   /* Two-page visibility toggling */
@@ -1015,13 +982,8 @@
     </div>
   </div>
 
-  <!-- Two-Page Rotate Indicator & Timer Progress Bar -->
+  <!-- Two-Page Timer Progress Bar Only -->
   <div class="tv-slide-indicator-bar" id="tvSlideIndicatorBar">
-    <div class="slide-indicator-badge">
-      <span class="slide-dot active" id="slideDot1"></span>
-      <span class="slide-page-title" id="slidePageTitle">☕ صفحه ۱ از ۲: اسپرسو بار و نوشیدنی‌های گرم</span>
-      <span class="slide-dot" id="slideDot2"></span>
-    </div>
     <div class="slide-progress-track">
       <div class="slide-progress-fill" id="slideProgressFill"></div>
     </div>
@@ -1442,7 +1404,6 @@
             p1.classList.remove('active-page');
           }
         }
-        updatePageIndicator(currentActivePageIndex);
         if (timerNeedsRestart) {
           startRotateTimer();
         }
@@ -1458,22 +1419,7 @@
       }
     }
 
-    function updatePageIndicator(pageIdx) {
-      const dot1 = document.getElementById('slideDot1');
-      const dot2 = document.getElementById('slideDot2');
-      const titleEl = document.getElementById('slidePageTitle');
-      if (dot1 && dot2) {
-        dot1.classList.toggle('active', pageIdx === 1);
-        dot2.classList.toggle('active', pageIdx === 2);
-      }
-      if (titleEl) {
-        if (pageIdx === 1) {
-          titleEl.textContent = '☕ صفحه ۱ از ۲: اسپرسو بار و نوشیدنی‌های گرم';
-        } else {
-          titleEl.textContent = '🌿 صفحه ۲ از ۲: بار چای و دمنوش، نوشیدنی‌های سرد و ماچا';
-        }
-      }
-    }
+    function updatePageIndicator() {}
 
     function startRotateTimer() {
       stopRotateTimer();
@@ -1547,7 +1493,6 @@
         // 2. Play Entrance Animation on Next Page
         nextPageEl.classList.add('active-page', 'anim-' + effect + '-in');
         currentActivePageIndex = nextIndex;
-        updatePageIndicator(currentActivePageIndex);
 
         pageSwitchEnterTimer = setTimeout(() => {
           pageSwitchEnterTimer = null;
