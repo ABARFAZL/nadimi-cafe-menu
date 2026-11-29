@@ -129,36 +129,63 @@ const DEFAULT_STATE = {
 const PERMANENT_BLOB_URL = 'https://fy19ibzbxkaeufs2.public.blob.vercel-storage.com/nadimi-menu-prices.json';
 let memoryStore = { ...DEFAULT_STATE };
 let lastSyncCheckTime = 0;
+let hasLoadedFromBlob = false;
 
-// High-speed sync: Reads latest state from Blob if not checked recently
-async function syncLatestStore() {
+function mergeSafeStore(baseState, incomingData) {
+  return {
+    ...DEFAULT_STATE,
+    ...baseState,
+    ...incomingData,
+    prices: {
+      ...DEFAULT_STATE.prices,
+      ...(baseState && baseState.prices ? baseState.prices : {}),
+      ...(incomingData && incomingData.prices ? incomingData.prices : {})
+    },
+    schedule: {
+      ...DEFAULT_STATE.schedule,
+      ...(baseState && baseState.schedule ? baseState.schedule : {}),
+      ...(incomingData && incomingData.schedule ? incomingData.schedule : {})
+    }
+  };
+}
+
+// High-speed sync: Reads latest state from Blob reliably across cold starts
+async function syncLatestStore(force = false) {
   const now = Date.now();
-  // Check Blob at most once every 800ms per container to ensure rapid global sync
-  if (now - lastSyncCheckTime < 800 && memoryStore.lastUpdated) {
+  // Check Blob at most once every 800ms per container once hydrated
+  if (!force && hasLoadedFromBlob && (now - lastSyncCheckTime < 800)) {
     return;
   }
-  
+
+  const abortCtrl = new AbortController();
+  const abortTimer = setTimeout(() => abortCtrl.abort(), 3500);
   try {
     const fetchResp = await fetch(PERMANENT_BLOB_URL + '?t=' + now, {
       cache: 'no-store',
       headers: {
         'Cache-Control': 'no-cache, no-store, must-revalidate',
         'Pragma': 'no-cache'
-      }
+      },
+      signal: abortCtrl.signal
     });
+    clearTimeout(abortTimer);
     if (fetchResp.ok) {
       const blobData = await fetchResp.json();
-      if (blobData && blobData.prices) {
+      if (blobData && typeof blobData === 'object' && blobData.prices) {
         // Blob is the true shared persistent source across all serverless instances
-        const blobVer = blobData.version || 0;
-        const memVer = memoryStore.version || 0;
-        if (blobVer >= memVer || !memoryStore.lastUpdated) {
-          memoryStore = { ...DEFAULT_STATE, ...blobData };
+        const blobVer = Number(blobData.version) || 0;
+        const memVer = Number(memoryStore.version) || 0;
+        const blobTime = blobData.lastUpdated || '';
+        const memTime = memoryStore.lastUpdated || '';
+
+        if (!hasLoadedFromBlob || blobVer > memVer || (blobVer === memVer && blobTime >= memTime)) {
+          memoryStore = mergeSafeStore(DEFAULT_STATE, blobData);
         }
-        lastSyncCheckTime = now;
+        hasLoadedFromBlob = true;
       }
     }
   } catch (e) {
+    clearTimeout(abortTimer);
     console.warn('Sync fetch warning:', e.message);
   }
   lastSyncCheckTime = now;
@@ -181,7 +208,7 @@ export default async function handler(req, res) {
 
   // GET: Ensure up-to-date and return instantly
   if (req.method === 'GET') {
-    await syncLatestStore();
+    await syncLatestStore(false);
     return res.status(200).json({
       success: true,
       data: memoryStore
@@ -192,10 +219,26 @@ export default async function handler(req, res) {
   if (req.method === 'POST') {
     try {
       const incoming = typeof req.body === 'string' ? JSON.parse(req.body) : req.body;
+      if (!incoming || typeof incoming !== 'object') {
+        return res.status(400).json({ success: false, error: 'Invalid payload' });
+      }
+
+      // CRITICAL: Hydrate from Blob before mutating state on cold start or stale container!
+      if (!hasLoadedFromBlob || (Date.now() - lastSyncCheckTime > 2000)) {
+        await syncLatestStore(true);
+      }
 
       // Update ONLY fields that are explicitly provided
       if (incoming.prices && typeof incoming.prices === 'object') {
-        memoryStore.prices = { ...memoryStore.prices, ...incoming.prices };
+        const sanitizedPrices = {};
+        for (const [k, v] of Object.entries(incoming.prices)) {
+          if (k === '__proto__' || k === 'constructor' || k === 'prototype') continue;
+          const numVal = parseInt(v, 10);
+          if (!Number.isNaN(numVal) && numVal >= 0 && numVal <= 100000) {
+            sanitizedPrices[k] = numVal;
+          }
+        }
+        memoryStore.prices = { ...memoryStore.prices, ...sanitizedPrices };
       }
       if (incoming.theme !== undefined && incoming.theme !== null) {
         memoryStore.theme = String(incoming.theme);
@@ -203,7 +246,7 @@ export default async function handler(req, res) {
       if (incoming.mode !== undefined && incoming.mode !== null) {
         memoryStore.mode = String(incoming.mode);
       }
-      if (incoming.schedule !== undefined && incoming.schedule !== null) {
+      if (incoming.schedule !== undefined && incoming.schedule !== null && typeof incoming.schedule === 'object') {
         memoryStore.schedule = { ...memoryStore.schedule, ...incoming.schedule };
       }
       if (incoming.fontFamily !== undefined && incoming.fontFamily !== null) {
@@ -213,13 +256,13 @@ export default async function handler(req, res) {
         memoryStore.fontSizeScale = parseInt(incoming.fontSizeScale, 10) || 100;
       }
       if (incoming.itemNameScale !== undefined && incoming.itemNameScale !== null) {
-        memoryStore.itemNameScale = parseInt(incoming.itemNameScale, 10) || 100;
+        memoryStore.itemNameScale = Math.max(70, Math.min(180, parseInt(incoming.itemNameScale, 10) || 100));
       }
       if (incoming.priceNumScale !== undefined && incoming.priceNumScale !== null) {
-        memoryStore.priceNumScale = parseInt(incoming.priceNumScale, 10) || 100;
+        memoryStore.priceNumScale = Math.max(70, Math.min(200, parseInt(incoming.priceNumScale, 10) || 100));
       }
       if (incoming.catTitleScale !== undefined && incoming.catTitleScale !== null) {
-        memoryStore.catTitleScale = parseInt(incoming.catTitleScale, 10) || 100;
+        memoryStore.catTitleScale = Math.max(70, Math.min(200, parseInt(incoming.catTitleScale, 10) || 100));
       }
       if (incoming.displayLayout !== undefined && incoming.displayLayout !== null) {
         memoryStore.displayLayout = String(incoming.displayLayout);
@@ -242,25 +285,27 @@ export default async function handler(req, res) {
       if (incoming.headerLinks !== undefined) {
         memoryStore.headerLinks = incoming.headerLinks;
       }
-      if (incoming.customCategories !== undefined) {
+      if (Array.isArray(incoming.customCategories)) {
         memoryStore.customCategories = incoming.customCategories;
       }
-      if (incoming.customItems !== undefined) {
+      if (Array.isArray(incoming.customItems)) {
         memoryStore.customItems = incoming.customItems;
       }
-      
-      memoryStore.version = (memoryStore.version || 0) + 1;
+
+      memoryStore.version = (Number(memoryStore.version) || 0) + 1;
       memoryStore.lastUpdated = new Date().toISOString();
       lastSyncCheckTime = Date.now();
+      hasLoadedFromBlob = true;
 
-      // Background non-blocking persistence with waitUntil (Instant response in ~20ms!)
-      waitUntil(
-        put('nadimi-menu-prices.json', JSON.stringify(memoryStore), {
-          access: 'public',
-          addRandomSuffix: false,
-          allowOverwrite: true
-        }).catch(err => console.warn('Background put error:', err.message))
-      );
+      // Reliable atomic persistence: await up to 2.5s so reads never see stale Blob, with waitUntil safety net
+      const persistPromise = put('nadimi-menu-prices.json', JSON.stringify(memoryStore), {
+        access: 'public',
+        addRandomSuffix: false,
+        allowOverwrite: true
+      }).catch(err => console.warn('Background put error:', err.message));
+
+      waitUntil(persistPromise);
+      await Promise.race([persistPromise, new Promise(r => setTimeout(r, 2500))]);
 
       return res.status(200).json({
         success: true,

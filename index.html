@@ -1387,6 +1387,30 @@
     let rotateStartTime = 0;
     let isSwitchingPage = false;
     let layoutInitialized = false;
+    let pageSwitchExitTimer = null;
+    let pageSwitchEnterTimer = null;
+
+    function clearPageSwitchAnimations() {
+      if (pageSwitchExitTimer) {
+        clearTimeout(pageSwitchExitTimer);
+        pageSwitchExitTimer = null;
+      }
+      if (pageSwitchEnterTimer) {
+        clearTimeout(pageSwitchEnterTimer);
+        pageSwitchEnterTimer = null;
+      }
+      isSwitchingPage = false;
+      ['menuPage1', 'menuPage2'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.classList.remove(
+            'anim-fade-in', 'anim-fade-out',
+            'anim-slide-in', 'anim-slide-out',
+            'anim-zoom-in', 'anim-zoom-out'
+          );
+        }
+      });
+    }
 
     function applyLayoutMode(layout, rotateSecs, effect) {
       const nextLayout = layout || 'single';
@@ -1462,6 +1486,8 @@
           stopRotateTimer();
           return;
         }
+        if (document.hidden) return;
+
         const elapsed = Date.now() - rotateStartTime;
         const totalMs = currentRotateSeconds * 1000;
         const percent = Math.min(100, (elapsed / totalMs) * 100);
@@ -1473,7 +1499,7 @@
           if (fillEl) fillEl.style.width = '0%';
           switchTwoPage();
         }
-      }, 100);
+      }, 150);
     }
 
     function stopRotateTimer() {
@@ -1481,11 +1507,13 @@
         clearInterval(rotateTimerInterval);
         rotateTimerInterval = null;
       }
+      clearPageSwitchAnimations();
       const fillEl = document.getElementById('slideProgressFill');
       if (fillEl) fillEl.style.width = '0%';
     }
 
     function switchTwoPage(targetIndex) {
+      if (currentLayout !== 'two_page') return;
       if (isSwitchingPage) return;
       isSwitchingPage = true;
 
@@ -1508,7 +1536,12 @@
       curPageEl.classList.remove('anim-' + effect + '-in');
       curPageEl.classList.add('anim-' + effect + '-out');
 
-      setTimeout(() => {
+      pageSwitchExitTimer = setTimeout(() => {
+        pageSwitchExitTimer = null;
+        if (currentLayout !== 'two_page') {
+          clearPageSwitchAnimations();
+          return;
+        }
         curPageEl.classList.remove('active-page', 'anim-' + effect + '-out');
 
         // 2. Play Entrance Animation on Next Page
@@ -1516,7 +1549,8 @@
         currentActivePageIndex = nextIndex;
         updatePageIndicator(currentActivePageIndex);
 
-        setTimeout(() => {
+        pageSwitchEnterTimer = setTimeout(() => {
+          pageSwitchEnterTimer = null;
           nextPageEl.classList.remove('anim-' + effect + '-in');
           isSwitchingPage = false;
         }, 550);
@@ -1671,15 +1705,17 @@
     function applyThemeAndMode(theme, mode, schedule, font) {
       const targetTheme = theme || currentTheme || 'classic_grey';
       const targetMode = mode || currentMode || 'light';
-      scheduleConfig = schedule || scheduleConfig;
+      if (schedule && typeof schedule === 'object') {
+        scheduleConfig = { ...scheduleConfig, ...schedule };
+      }
       const targetFont = font || currentFont || 'Vazirmatn';
 
       const activeModeClass = computeActiveMode(targetMode, scheduleConfig);
+      currentMode = targetMode;
 
       // Guard: Only swap theme/mode classes via classList, PRESERVING layout-* and tv-forced-fullscreen!
       if (targetTheme !== currentTheme || activeModeClass !== currentActiveModeClass) {
         currentTheme = targetTheme;
-        currentMode = targetMode;
         currentActiveModeClass = activeModeClass;
         const toRemove = [];
         if (document.body.classList && document.body.classList.forEach) {
@@ -1709,29 +1745,52 @@
       }
     }
 
-    // Render Custom Items added from Mobile Admin
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
+    }
+
+    let lastCustomItemsSignature = '';
+
+    // Render Custom Items added from Mobile Admin (Diff-guarded: only touches DOM on actual add/remove)
     function renderCustomItems(customItems, prices) {
-      if (!customItems || !Array.isArray(customItems) || customItems.length === 0) return;
+      const list = Array.isArray(customItems) ? customItems : [];
+      const sig = JSON.stringify(list.map(ci => ({ id: ci.id, title: ci.title })));
+      if (sig === lastCustomItemsSignature) return;
+      lastCustomItemsSignature = sig;
+
       let container = document.getElementById('customItemsDynamicBox');
+      if (list.length === 0) {
+        if (container) {
+          container.innerHTML = '';
+          container.style.display = 'none';
+        }
+        return;
+      }
+
       if (!container) {
         container = document.createElement('div');
         container.id = 'customItemsDynamicBox';
         container.style.cssText = 'display:flex; flex-wrap:wrap; gap:0.6vw; margin-top:0.4vh;';
         const teaCard = document.querySelector('.tea-block');
         if (teaCard) teaCard.appendChild(container);
+      } else {
+        container.style.display = 'flex';
       }
+
       container.innerHTML = '';
-      customItems.forEach(ci => {
+      list.forEach(ci => {
         const val = prices && prices[ci.id] !== undefined ? prices[ci.id] : (ci.price || 100);
         const itemEl = document.createElement('div');
         itemEl.className = 'single-price-card';
         itemEl.style.cssText = 'flex:1; min-width:110px; padding: 0.3vh 0.6vw;';
         itemEl.innerHTML = `
           <div class="price-pill-box" style="width:auto; padding:0 0.8vw;">
-            <span class="price-single-num" data-p="${ci.id}">${toFarsi(val)}</span>
+            <span class="price-single-num" data-p="${escapeHtml(ci.id)}">${toFarsi(val)}</span>
           </div>
           <div class="card-item-title-box">
-            <span class="item-name">${ci.title}</span>
+            <span class="item-name">${escapeHtml(ci.title)}</span>
             <span class="item-desc">سرو اختصاصی ندیمی</span>
           </div>
         `;
@@ -1739,9 +1798,20 @@
       });
     }
 
+    let lastAppliedServerKey = null;
+
     // Apply Incoming State from Server or Broadcast Channel
     function applyIncomingMenuState(remote) {
       if (!remote || typeof remote !== 'object') return;
+
+      // Fast-path skip when polling returns exact same server state (prevents millions of useless DOM writes over days)
+      if (!remote._fromBC && remote.version !== undefined) {
+        const serverKey = String(remote.version) + '|' + String(remote.lastUpdated || '');
+        if (lastAppliedServerKey === serverKey) {
+          return;
+        }
+        lastAppliedServerKey = serverKey;
+      }
 
       // 1. Live Theme, Mode, Schedule & Font Family
       if (remote.theme || remote.mode || remote.schedule || remote.fontFamily) {
@@ -1752,7 +1822,7 @@
       const itemS = remote.itemNameScale !== undefined ? remote.itemNameScale : (remote.fontSizeScale !== undefined ? remote.fontSizeScale : currentItemScale);
       const priceS = remote.priceNumScale !== undefined ? remote.priceNumScale : (remote.fontSizeScale !== undefined ? remote.fontSizeScale : currentPriceScale);
       const catS = remote.catTitleScale !== undefined ? remote.catTitleScale : currentCatTitleScale;
-      
+
       if (itemS !== currentItemScale || priceS !== currentPriceScale || catS !== currentCatTitleScale) {
         applyDynamicFontScales(itemS, priceS, catS);
       }
@@ -1774,7 +1844,7 @@
         window.lastManualPageId = remote.manualPageSelectId;
       }
 
-      if (remote.customItems) {
+      if (remote.customItems !== undefined) {
         renderCustomItems(remote.customItems, remote.prices);
       }
 
@@ -1796,11 +1866,19 @@
             if (oldVal !== undefined && oldVal !== newVal) {
               const isIncrease = (+newVal) > (+oldVal);
               const flashClass = isIncrease ? 'updated-flash-up' : 'updated-flash-down';
+              el.classList.remove('updated-flash-up', 'updated-flash-down');
               el.classList.add(flashClass);
-              setTimeout(() => el.classList.remove(flashClass), 1500);
+              if (el._flashTimer) clearTimeout(el._flashTimer);
+              el._flashTimer = setTimeout(() => {
+                el.classList.remove(flashClass);
+                el._flashTimer = null;
+              }, 1500);
             }
             currentPrices[key] = newVal;
-            el.textContent = toFarsi(newVal);
+            const formatted = toFarsi(newVal);
+            if (el.textContent !== formatted) {
+              el.textContent = formatted;
+            }
           }
         });
       }
@@ -1819,17 +1897,20 @@
       }
     } catch (e) {}
 
-    // 2. High-Speed Sequential Non-Blocking Polling Engine
-    // Never uses setInterval: guarantees zero connection queueing & instant responsiveness!
+    // 2. High-Speed Sequential Non-Blocking Polling Engine (24/7 Safe with Backoff)
     let isSyncing = false;
     let syncFailCount = 0;
+    let lastSyncAttemptAt = Date.now();
+    let lastSuccessfulSyncAt = 0;
+    const pageBootTime = Date.now();
 
     async function syncMenuState() {
       if (isSyncing) return;
       isSyncing = true;
+      lastSyncAttemptAt = Date.now();
 
       const abortCtrl = new AbortController();
-      const abortTimer = setTimeout(() => abortCtrl.abort(), 3500);
+      const abortTimer = setTimeout(() => abortCtrl.abort(), 4000);
 
       try {
         const res = await fetch('/api/prices?t=' + Date.now(), {
@@ -1844,10 +1925,13 @@
 
         if (res.ok) {
           syncFailCount = 0;
+          lastSuccessfulSyncAt = Date.now();
           const json = await res.json();
           if (json && json.data) {
             applyIncomingMenuState(json.data);
           }
+        } else {
+          syncFailCount++;
         }
       } catch (err) {
         clearTimeout(abortTimer);
@@ -1857,20 +1941,23 @@
       }
     }
 
+    function getNextPollDelay() {
+      if (document.hidden) return 4000;
+      if (syncFailCount === 0) return 900;
+      if (syncFailCount <= 3) return 2000;
+      return 5000;
+    }
+
     async function runContinuousSync() {
       try {
         await syncMenuState();
       } catch (e) {}
 
       while (true) {
-        // Fast cadence: 300ms when healthy, 1000ms if network hiccup
-        const nextDelay = syncFailCount > 2 ? 1000 : 300;
-        await new Promise(r => setTimeout(r, nextDelay));
+        await new Promise(r => setTimeout(r, getNextPollDelay()));
         try {
           await syncMenuState();
-        } catch (e) {
-          console.warn('Sync step error, retrying:', e);
-        }
+        } catch (e) {}
       }
     }
 
@@ -1880,15 +1967,34 @@
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible') {
         syncMenuState();
+        if (currentLayout === 'two_page' && !rotateTimerInterval) {
+          startRotateTimer();
+        }
       }
     });
 
-    // Backup watchdog: Ensure sync runs even if browser throttles background timers
+    // Backup watchdog + Schedule evaluator + Silent 24/7 TV browser memory hygiene
     setInterval(() => {
-      if (!isSyncing) {
+      const now = Date.now();
+      if (!isSyncing && (now - lastSyncAttemptAt > 12000)) {
         syncMenuState();
       }
-    }, 4000);
+
+      // Ensure scheduled day/night transition happens even when no prices/settings change
+      if (currentMode === 'schedule') {
+        applyThemeAndMode(currentTheme, currentMode, scheduleConfig, currentFont);
+      }
+
+      // Silent daily reload to prevent Smart TV browser RAM/GPU glyph-atlas exhaustion over multi-day uptime
+      const uptimeHours = (now - pageBootTime) / 3600000;
+      const currentHour = new Date().getHours();
+      const onlineRecently = (now - lastSuccessfulSyncAt) < 30000;
+      if (onlineRecently && !isSwitchingPage && navigator.onLine !== false) {
+        if ((uptimeHours >= 12 && currentHour === 4) || uptimeHours >= 24) {
+          window.location.reload();
+        }
+      }
+    }, 30000);
 
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
