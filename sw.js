@@ -1,23 +1,11 @@
 // Service Worker for Nadimi Coffee PWA & TV Menu
-const CACHE_NAME = 'nadimi-cafe-v11';
+const CACHE_NAME = 'nadimi-cafe-v12';
 const STATIC_ASSETS = [
-  '/',
-  '/admin',
   '/fonts/fonts.css',
   '/fonts/Vazirmatn-Regular.woff2',
   '/fonts/Vazirmatn-Bold.woff2',
   '/fonts/Vazirmatn-Black.woff2',
-  '/fonts/Sahel.woff2',
-  '/fonts/Sahel-Bold.woff2',
-  '/fonts/Sahel-Black.woff2',
-  '/fonts/Shabnam.woff2',
-  '/fonts/Shabnam-Bold.woff2',
-  '/fonts/Lalezar-Regular.ttf',
-  '/nadimi_logo_vector_hd.png',
-  '/manifest.json?v=2',
-  '/apple-touch-icon.png?v=2',
-  '/icon-192.png?v=2',
-  '/icon-512.png?v=2'
+  '/nadimi_logo_mini.png'
 ];
 
 self.addEventListener('install', (event) => {
@@ -57,13 +45,13 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 2. HTML navigation requests: ALWAYS Network-First (iOS Safari compatible: no options override on navigate Request)
+  // 2. HTML navigation requests: Strict iOS Safari/Chrome WebKit safe Network-First (never returns redirected cached pages)
   if (event.request.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname === '/' || url.pathname === '/admin' || url.pathname === '/admin/') {
     const cleanPath = (url.pathname === '/admin/' || url.pathname === '/admin.html') ? '/admin' : url.pathname;
     event.respondWith(
       fetch(event.request)
         .then((response) => {
-          if (response && response.status === 200) {
+          if (response && response.status === 200 && response.type === 'basic' && !response.redirected) {
             const copy = response.clone();
             caches.open(CACHE_NAME).then((cache) => {
               cache.put(cleanPath, copy).catch(() => {});
@@ -74,7 +62,7 @@ self.addEventListener('fetch', (event) => {
         .catch(() =>
           caches.match(cleanPath).then((matched) =>
             matched || caches.match(event.request).then((fallback) =>
-              fallback || new Response('اتصال اینترنت برقرار نیست؛ لطفاً شبکه یا فیلترشکن گوشی را بررسی کنید.', {
+              fallback || new Response('اتصال اینترنت برقرار نیست؛ لطفاً اینترنت یا فیلترشکن دستگاه را بررسی کنید.', {
                 status: 503,
                 headers: { 'Content-Type': 'text/html; charset=utf-8' }
               })

@@ -141,7 +141,6 @@
 
   html {
     max-width: 100%;
-    overflow-x: hidden;
   }
 
   body {
@@ -1388,7 +1387,7 @@
   <!-- Header -->
   <header class="app-header">
     <div class="brand-group">
-      <img src="/nadimi_logo_vector_hd.png" alt="Logo" class="brand-logo">
+      <img src="/nadimi_logo_mini.png" alt="Logo" class="brand-logo" width="27" height="28">
       <div>
         <div class="brand-title">ABARAPP</div>
         <div class="brand-sub">مدیریت منوی ندیمی</div>
@@ -2359,7 +2358,7 @@
       document.body.classList.remove('admin-font-small', 'admin-font-large');
       if (size === 'small') document.body.classList.add('admin-font-small');
       if (size === 'large') document.body.classList.add('admin-font-large');
-      localStorage.setItem('nadimi_admin_font_size', size);
+      try { localStorage.setItem('nadimi_admin_font_size', size); } catch (e) {}
       showToast('اندازه متن پنل تنظیم شد');
     }
 
@@ -2746,9 +2745,13 @@
     initApp();
 
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('/sw.js').then((reg) => {
-        reg.update();
-      }).catch(() => {});
+      window.addEventListener('load', () => {
+        setTimeout(() => {
+          navigator.serviceWorker.register('/sw.js').then((reg) => {
+            reg.update();
+          }).catch(() => {});
+        }, 1500);
+      });
     }
   </script>
 </body>
