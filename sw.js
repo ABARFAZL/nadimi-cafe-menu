@@ -1,6 +1,10 @@
 // Service Worker for Nadimi Coffee PWA & TV Menu
-const CACHE_NAME = 'nadimi-cafe-v8';
+const CACHE_NAME = 'nadimi-cafe-v9';
 const STATIC_ASSETS = [
+  '/fonts/fonts.css',
+  '/fonts/Vazirmatn-Regular.woff2',
+  '/fonts/Vazirmatn-Bold.woff2',
+  '/fonts/Vazirmatn-Black.woff2',
   '/nadimi_logo_vector_hd.png',
   '/manifest.json?v=2',
   '/apple-touch-icon.png?v=2',

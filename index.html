@@ -6,10 +6,8 @@
 <title>کافه ندیمی - منوی دیجیتال تلویزیون</title>
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#0f172a">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/shabnam-font@v5.0.1/dist/font-face.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/sahel-font@v3.4.0/dist/font-face.css">
+<link rel="stylesheet" href="/fonts/fonts.css">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&family=Lalezar&display=swap');
 
   * {
     box-sizing: border-box;
@@ -379,7 +377,7 @@
     overflow: hidden; /* STRICT ZERO SCROLL */
     background: var(--bg-gradient);
     color: var(--text-main);
-    font-family: 'Vazirmatn', -apple-system, sans-serif;
+    font-family: 'Vazirmatn', 'Tahoma', 'Segoe UI', Arial, sans-serif;
     transition: background 0.4s ease, color 0.4s ease;
   }
 
@@ -626,58 +624,20 @@
     transition: background 0.3s, color 0.3s;
   }
 
-  /* ================= LUXURY ANIMATIONS: CATEGORIES, LINES & FLASHES ================= */
+  /* ================= CLEAN CRISP TITLES & CARDS (ZERO GPU GLITCH) ================= */
   .card-header h2, .cat-title {
     position: relative;
-    color: var(--text-main);
-  }
-  body.mode-dark .card-header h2, body.mode-dark .cat-title {
-    background: linear-gradient(90deg, var(--text-main) 0%, var(--accent) 50%, var(--text-main) 100%);
-    background-size: 200% auto;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    animation: textShimmerSweep 7s ease-in-out infinite;
-  }
-
-  @keyframes textShimmerSweep {
-    0% { background-position: 200% center; }
-    50% { background-position: -200% center; }
-    100% { background-position: -200% center; }
+    color: var(--text-main) !important;
   }
 
   .card-block {
     position: relative;
-    box-shadow: 0 6px 20px rgba(0,0,0,0.14), inset 0 0 15px rgba(255,255,255,0.03);
-    animation: blockAmbientGlow 6s ease-in-out infinite alternate;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.14);
   }
 
-  @keyframes blockAmbientGlow {
-    0% { border-color: var(--card-border); }
-    100% { border-color: rgba(255, 255, 255, 0.22); }
-  }
-
-  /* Shimmer on colored price pills & lines */
   .price-pill-box, .single-price-card, .tea-featured-card {
     position: relative;
     overflow: hidden;
-  }
-
-  .price-pill-box::after, .tea-featured-card::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -150%;
-    width: 60%;
-    height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
-    transform: skewX(-25deg);
-    animation: glassSheen 6s infinite;
-    pointer-events: none;
-  }
-
-  @keyframes glassSheen {
-    0%, 65% { left: -150%; }
-    100% { left: 250%; }
   }
 
   /* Realtime Price Flash: Green for Price Increase, Red for Price Decrease */
@@ -982,12 +942,12 @@
   }
 
   @keyframes pageFadeIn {
-    0% { opacity: 0; transform: scale(0.985); filter: blur(4px); }
-    100% { opacity: 1; transform: scale(1); filter: blur(0); }
+    0% { opacity: 0; transform: scale(0.985); }
+    100% { opacity: 1; transform: scale(1); }
   }
   @keyframes pageFadeOut {
-    0% { opacity: 1; transform: scale(1); filter: blur(0); }
-    100% { opacity: 0; transform: scale(0.985); filter: blur(4px); }
+    0% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(0.985); }
   }
 
   @keyframes pageSlideIn {
@@ -1013,13 +973,10 @@
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(9, 13, 22, 0.72);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
+    background: rgba(9, 13, 22, 0.85);
     z-index: 99999999;
     align-items: center;
     justify-content: center;
-    animation: pageFadeIn 0.3s ease;
   }
   .tv-remote-fs-card {
     background: #111827;
@@ -1737,7 +1694,7 @@
       // Guard: Only touch font style element if font family actually changed
       if (targetFont !== currentFont) {
         currentFont = targetFont;
-        document.body.style.fontFamily = `"${targetFont}", -apple-system, sans-serif`;
+        document.body.style.fontFamily = `"${targetFont}", "Tahoma", "Segoe UI", Arial, sans-serif`;
         let fontStyleEl = document.getElementById('dynamicFontFamilyStyle');
         if (!fontStyleEl) {
           fontStyleEl = document.createElement('style');
@@ -1746,7 +1703,7 @@
         }
         fontStyleEl.textContent = `
           *, body, table, th, td, h2, span, div, .td-title, .td-recipe, .price-cell, [data-p] {
-            font-family: "${targetFont}", -apple-system, sans-serif !important;
+            font-family: "${targetFont}", "Tahoma", "Segoe UI", Arial, sans-serif !important;
           }
         `;
       }
