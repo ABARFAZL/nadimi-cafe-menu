@@ -6,6 +6,7 @@
 <title>کافه ندیمی - مدیریت منو</title>
 <link rel="manifest" href="/manifest.json?v=2">
 <meta name="theme-color" content="#090d16">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="کافه ندیمی">
@@ -2672,22 +2673,46 @@
       }
     }
 
-    // Init from Remote Server (Pure Read - Never Emits Write Requests!)
+    // Init from Remote Server with instant local snapshot render & 5s timeout guard
     async function initApp() {
+      // 1. Render cached snapshot immediately so mobile UI never appears blank on slow networks
       try {
-        const res = await fetch('/api/prices?t=' + Date.now(), { cache: 'no-store' });
+        const cachedRaw = localStorage.getItem('nadimi_admin_cached_state');
+        if (cachedRaw) {
+          const cachedObj = JSON.parse(cachedRaw);
+          if (cachedObj && typeof cachedObj === 'object') {
+            applyServerDataToAdminUI(cachedObj, false);
+          }
+        }
+      } catch (e) {}
+      renderItems();
+      renderCategoriesList();
+
+      // 2. Fetch authoritative live state with safe timeout
+      const abortCtrl = new AbortController();
+      const abortTimer = setTimeout(() => abortCtrl.abort(), 5000);
+      try {
+        const res = await fetch('/api/prices?t=' + Date.now(), {
+          cache: 'no-store',
+          signal: abortCtrl.signal
+        });
+        clearTimeout(abortTimer);
         if (res.ok) {
           lastAdminSyncAt = Date.now();
           const json = await res.json();
           if (json && json.data) {
             applyServerDataToAdminUI(json.data, false);
+            try { localStorage.setItem('nadimi_admin_cached_state', JSON.stringify(json.data)); } catch (e) {}
+            const banner = document.getElementById('offlineBanner');
+            if (banner) banner.style.display = 'none';
+            renderItems();
+            renderCategoriesList();
           }
         }
       } catch (e) {
+        clearTimeout(abortTimer);
         console.warn('Init fetch:', e);
       }
-      renderItems();
-      renderCategoriesList();
     }
 
     // Refresh Admin UI silently when waking PWA/tab after idle time (if no local edits queued)

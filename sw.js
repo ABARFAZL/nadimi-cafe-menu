@@ -1,6 +1,8 @@
 // Service Worker for Nadimi Coffee PWA & TV Menu
-const CACHE_NAME = 'nadimi-cafe-v10';
+const CACHE_NAME = 'nadimi-cafe-v11';
 const STATIC_ASSETS = [
+  '/',
+  '/admin',
   '/fonts/fonts.css',
   '/fonts/Vazirmatn-Regular.woff2',
   '/fonts/Vazirmatn-Bold.woff2',
@@ -55,18 +57,30 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 2. HTML navigation requests: ALWAYS Network-First, with safe cache fallback on Wi-Fi drops
-  if (event.request.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname === '/' || url.pathname === '/admin') {
+  // 2. HTML navigation requests: ALWAYS Network-First (iOS Safari compatible: no options override on navigate Request)
+  if (event.request.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname === '/' || url.pathname === '/admin' || url.pathname === '/admin/') {
+    const cleanPath = (url.pathname === '/admin/' || url.pathname === '/admin.html') ? '/admin' : url.pathname;
     event.respondWith(
-      fetch(event.request, { cache: 'no-cache' })
+      fetch(event.request)
         .then((response) => {
           if (response && response.status === 200) {
             const copy = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy).catch(() => {})).catch(() => {});
+            caches.open(CACHE_NAME).then((cache) => {
+              cache.put(cleanPath, copy).catch(() => {});
+            }).catch(() => {});
           }
           return response;
         })
-        .catch(() => caches.match(event.request))
+        .catch(() =>
+          caches.match(cleanPath).then((matched) =>
+            matched || caches.match(event.request).then((fallback) =>
+              fallback || new Response('اتصال اینترنت برقرار نیست؛ لطفاً شبکه یا فیلترشکن گوشی را بررسی کنید.', {
+                status: 503,
+                headers: { 'Content-Type': 'text/html; charset=utf-8' }
+              })
+            )
+          )
+        )
     );
     return;
   }
