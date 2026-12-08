@@ -2471,7 +2471,7 @@
       isRequestFlying = true;
 
       const abortCtrl = new AbortController();
-      const abortTimer = setTimeout(() => abortCtrl.abort(), 5000);
+      const abortTimer = setTimeout(() => abortCtrl.abort(), 12000);
       let shouldRetryLater = false;
 
       try {
@@ -2699,7 +2699,7 @@
 
       // 2. Fetch authoritative live state with safe timeout
       const abortCtrl = new AbortController();
-      const abortTimer = setTimeout(() => abortCtrl.abort(), 5000);
+      const abortTimer = setTimeout(() => abortCtrl.abort(), 12000);
       try {
         const res = await fetch('/api/prices?t=' + Date.now(), {
           cache: 'no-store',
