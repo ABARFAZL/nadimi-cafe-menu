@@ -45,7 +45,14 @@
       ]
     },
     {
-      "source": "/fonts/(.*)",
+      "source": "/fonts/fonts.css",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-cache, must-revalidate" },
+        { "key": "Access-Control-Allow-Origin", "value": "*" }
+      ]
+    },
+    {
+      "source": "/fonts/(.*\\.(?:woff2|ttf))",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" },
         { "key": "Access-Control-Allow-Origin", "value": "*" }

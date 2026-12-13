@@ -17,7 +17,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=2">
 <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png?v=2">
 <link rel="shortcut icon" href="/apple-touch-icon.png?v=2">
-<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/fonts/fonts.css?v=2">
 <style>
 
   * {
@@ -1385,6 +1385,43 @@
     margin-top: 2px;
   }
 
+  /* Quick Shortcut Button to Open Nadimi Menu */
+  .menu-shortcut-bar {
+    padding: 8px 14px 2px 14px;
+  }
+  .open-menu-shortcut-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    text-decoration: none;
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.16) 0%, rgba(56, 189, 248, 0.14) 100%);
+    border: 1px solid rgba(56, 189, 248, 0.34);
+    color: #f8fafc;
+    padding: 9px 13px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 800;
+    transition: transform 0.15s, background 0.2s, border-color 0.2s;
+  }
+  .open-menu-shortcut-btn:active {
+    transform: scale(0.985);
+    border-color: #38bdf8;
+  }
+  .open-menu-shortcut-left {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .open-menu-shortcut-tag {
+    font-size: 10.5px;
+    font-weight: 800;
+    color: #38bdf8;
+    background: rgba(56, 189, 248, 0.12);
+    padding: 2px 8px;
+    border-radius: 8px;
+  }
+
 </style>
 </head>
 <body class="theme-classic_grey">
@@ -1420,6 +1457,17 @@
       </div>
     </div>
   </header>
+
+  <!-- Direct Shortcut to Nadimi TV Menu -->
+  <div class="menu-shortcut-bar">
+    <a href="/" target="_blank" rel="noopener" class="open-menu-shortcut-btn" title="باز کردن صفحه منوی کافه ندیمی">
+      <span class="open-menu-shortcut-left">
+        <span>📺</span>
+        <span>ورود به صفحه منوی ندیمی</span>
+      </span>
+      <span class="open-menu-shortcut-tag">باز کردن ←</span>
+    </a>
+  </div>
 
   <!-- ================= TAB 1: PRICING & SLIDER ================= -->
   <div class="tab-content active" id="tabPricing">

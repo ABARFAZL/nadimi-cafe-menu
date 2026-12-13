@@ -6,7 +6,7 @@
 <title>کافه ندیمی - منوی دیجیتال تلویزیون</title>
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#0f172a">
-<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/fonts/fonts.css?v=2">
 <style>
 
   * {
@@ -378,7 +378,10 @@
     background: var(--bg-gradient);
     color: var(--text-main);
     font-family: 'Vazirmatn', 'Tahoma', 'Segoe UI', Arial, sans-serif;
-    transition: background 0.4s ease, color 0.4s ease;
+    font-synthesis: none;
+    text-rendering: optimizeSpeed;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.35s ease, color 0.35s ease;
   }
 
   body {
@@ -463,15 +466,35 @@
     background: var(--card-bg);
     border-radius: 14px;
     border: 1px solid var(--card-border);
-    padding: 0.8vh 1.2vw;
-    box-shadow: 0 6px 20px rgba(0,0,0,0.14);
+    padding: 0.7vh 1.1vw;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
-    gap: 0.6vh;
-    transition: all 0.35s ease;
+    gap: 0.5vh;
+    transition: background-color 0.25s ease, border-color 0.25s ease;
     min-height: 0;
     overflow: hidden;
+  }
+
+  /* Compact vertical spacing activated automatically if Android TV Chrome bar shrinks viewport height */
+  body.tv-compact-fit .card-block {
+    padding: 0.45vh 0.9vw !important;
+    gap: 0.25vh !important;
+  }
+  body.tv-compact-fit td,
+  body.tv-compact-fit th {
+    padding-top: 0.16vh !important;
+    padding-bottom: 0.16vh !important;
+    line-height: 1.08 !important;
+  }
+  body.tv-compact-fit .card-header {
+    padding-bottom: 0.15vh !important;
+    margin-bottom: 0.1vh !important;
+  }
+  body.tv-compact-fit .tea-featured-card,
+  body.tv-compact-fit .herbal-item {
+    padding: 0.25vh 0.6vw !important;
   }
 
     /* Perfectly Symmetrical 2x2 Menu Grid */
@@ -632,7 +655,7 @@
 
   .card-block {
     position: relative;
-    box-shadow: 0 6px 20px rgba(0,0,0,0.14);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
   }
 
   .price-pill-box, .single-price-card, .tea-featured-card {
@@ -887,52 +910,58 @@
   }
 
   /* Animations for Page Transitions */
+  .menu-page.active-page {
+    opacity: 1;
+    transform: none;
+  }
+
   .anim-fade-in {
-    animation: pageFadeIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards !important;
+    animation: pageFadeIn 0.45s ease-out !important;
   }
   .anim-fade-out {
-    animation: pageFadeOut 0.35s ease-in forwards !important;
+    animation: pageFadeOut 0.3s ease-in forwards !important;
   }
 
   .anim-slide-in {
-    animation: pageSlideIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards !important;
+    animation: pageSlideIn 0.45s ease-out !important;
   }
   .anim-slide-out {
-    animation: pageSlideOut 0.35s ease-in forwards !important;
+    animation: pageSlideOut 0.3s ease-in forwards !important;
   }
 
   .anim-zoom-in {
-    animation: pageZoomIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards !important;
+    animation: pageZoomIn 0.45s ease-out !important;
   }
   .anim-zoom-out {
-    animation: pageZoomOut 0.35s ease-in forwards !important;
+    animation: pageZoomOut 0.3s ease-in forwards !important;
   }
 
+  /* Android TV GPU-Safe Lightweight Keyframes (avoids heavy scale texture corruption on Mali GPUs) */
   @keyframes pageFadeIn {
-    0% { opacity: 0; transform: scale(0.985); }
-    100% { opacity: 1; transform: scale(1); }
+    0% { opacity: 0; }
+    100% { opacity: 1; }
   }
   @keyframes pageFadeOut {
-    0% { opacity: 1; transform: scale(1); }
-    100% { opacity: 0; transform: scale(0.985); }
+    0% { opacity: 1; }
+    100% { opacity: 0; }
   }
 
   @keyframes pageSlideIn {
-    0% { opacity: 0; transform: translateX(25px); }
+    0% { opacity: 0; transform: translateX(14px); }
     100% { opacity: 1; transform: translateX(0); }
   }
   @keyframes pageSlideOut {
     0% { opacity: 1; transform: translateX(0); }
-    100% { opacity: 0; transform: translateX(-25px); }
+    100% { opacity: 0; transform: translateX(-14px); }
   }
 
   @keyframes pageZoomIn {
-    0% { opacity: 0; transform: scale(1.035); }
+    0% { opacity: 0; transform: scale(1.012); }
     100% { opacity: 1; transform: scale(1); }
   }
   @keyframes pageZoomOut {
     0% { opacity: 1; transform: scale(1); }
-    100% { opacity: 0; transform: scale(0.965); }
+    100% { opacity: 0; transform: scale(0.988); }
   }
 
   /* Remote Fullscreen Prompt Overlay (Shown only when remote command hits browser gesture lock) */
@@ -1417,6 +1446,7 @@
         if (p1) p1.classList.add('active-page');
         if (p2) p2.classList.add('active-page');
       }
+      scheduleAutoFit();
     }
 
     function updatePageIndicator() {}
@@ -1498,8 +1528,70 @@
           pageSwitchEnterTimer = null;
           nextPageEl.classList.remove('anim-' + effect + '-in');
           isSwitchingPage = false;
-        }, 550);
-      }, 350);
+          scheduleAutoFit();
+        }, 480);
+      }, 310);
+    }
+
+    let autoFitRaf = null;
+    function fitMenuToViewport() {
+      if (!document.documentElement || !document.documentElement.style) return;
+      document.documentElement.style.setProperty('--tv-fit', '1');
+      if (document.body && document.body.classList) {
+        document.body.classList.remove('tv-compact-fit');
+      }
+
+      const activeCards = document.querySelectorAll('.menu-page.active-page .card-block');
+      if (!activeCards || activeCards.length === 0) return;
+
+      const measureWorstRatio = () => {
+        let worst = 1;
+        activeCards.forEach(card => {
+          const ch = card.clientHeight;
+          const sh = card.scrollHeight;
+          if (ch > 20 && sh > ch + 2) {
+            const ratio = ch / sh;
+            if (ratio < worst) worst = ratio;
+          }
+        });
+        return worst;
+      };
+
+      let worstRatio = measureWorstRatio();
+      if (worstRatio >= 1) return;
+
+      // Step 1: Enable compact vertical padding first so text stays as large as possible
+      if (document.body && document.body.classList) {
+        document.body.classList.add('tv-compact-fit');
+      }
+      worstRatio = measureWorstRatio();
+      if (worstRatio >= 1) return;
+
+      // Step 2: Smoothly scale down fonts just enough so ZERO lines or prices ever get clipped/hidden
+      let fitScale = 1;
+      for (let attempt = 0; attempt < 4; attempt++) {
+        worstRatio = measureWorstRatio();
+        if (worstRatio >= 0.995) break;
+        fitScale = Math.max(0.58, +(fitScale * Math.min(0.96, worstRatio * 0.98)).toFixed(3));
+        document.documentElement.style.setProperty('--tv-fit', String(fitScale));
+        if (fitScale <= 0.58) break;
+      }
+    }
+
+    function scheduleAutoFit() {
+      if (typeof requestAnimationFrame !== 'function') return;
+      if (autoFitRaf) cancelAnimationFrame(autoFitRaf);
+      autoFitRaf = requestAnimationFrame(() => {
+        autoFitRaf = null;
+        fitMenuToViewport();
+      });
+    }
+
+    if (typeof window !== 'undefined' && window.addEventListener) {
+      window.addEventListener('resize', scheduleAutoFit);
+    }
+    if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+      document.fonts.ready.then(() => scheduleAutoFit());
     }
 
     function applyDynamicFontScales(itemScalePercent, priceScalePercent, catScalePercent) {
@@ -1525,40 +1617,41 @@
       styleEl.textContent = `
         /* 1. Category Titles & Headings */
         .card-header h2 {
-          font-size: calc(1.8vh * ${catFactor}) !important;
+          font-size: calc(1.8vh * ${catFactor} * var(--tv-fit, 1)) !important;
         }
         .header-pill {
-          font-size: calc(1.15vh * ${catFactor}) !important;
+          font-size: calc(1.15vh * ${catFactor} * var(--tv-fit, 1)) !important;
         }
         .matcha-header-row th {
-          font-size: calc(1.3vh * ${catFactor}) !important;
+          font-size: calc(1.3vh * ${catFactor} * var(--tv-fit, 1)) !important;
         }
         .th-robusta, .th-7030, .th-mark, .th-arabica {
-          font-size: calc(1.25vh * ${catFactor}) !important;
+          font-size: calc(1.25vh * ${catFactor} * var(--tv-fit, 1)) !important;
         }
         .th-sub-shot {
-          font-size: calc(1.1vh * ${catFactor}) !important;
+          font-size: calc(1.1vh * ${catFactor} * var(--tv-fit, 1)) !important;
         }
         .th-item-title {
-          font-size: calc(1.35vh * ${catFactor}) !important;
+          font-size: calc(1.35vh * ${catFactor} * var(--tv-fit, 1)) !important;
         }
 
         /* 2. Item Names & Descriptions */
         .td-title, .tea-card-title, .herbal-name, .single-price-card .single-card-title, .item-name {
-          font-size: calc(1.38vh * ${itemFactor}) !important;
+          font-size: calc(1.38vh * ${itemFactor} * var(--tv-fit, 1)) !important;
         }
         .td-recipe, .tea-card-recipe, .herbal-desc, .item-desc {
-          font-size: calc(1vh * ${itemFactor}) !important;
+          font-size: calc(1vh * ${itemFactor} * var(--tv-fit, 1)) !important;
         }
 
         /* 3. Prices */
         .price-cell, .fixed-price-banner, .tea-card-price, .herbal-price, .price-single-num, [data-p] {
-          font-size: calc(1.52vh * ${priceFactor}) !important;
+          font-size: calc(1.52vh * ${priceFactor} * var(--tv-fit, 1)) !important;
         }
         .price-pill-box .price-num {
-          font-size: calc(1.4vh * ${priceFactor}) !important;
+          font-size: calc(1.4vh * ${priceFactor} * var(--tv-fit, 1)) !important;
         }
       `;
+      scheduleAutoFit();
     }
 
     function computeActiveMode(mode, schedule) {

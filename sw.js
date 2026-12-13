@@ -1,7 +1,7 @@
 // Service Worker for Nadimi Coffee PWA & TV Menu
-const CACHE_NAME = 'nadimi-cafe-v12';
+const CACHE_NAME = 'nadimi-cafe-v13';
 const STATIC_ASSETS = [
-  '/fonts/fonts.css',
+  '/fonts/fonts.css?v=2',
   '/fonts/Vazirmatn-Regular.woff2',
   '/fonts/Vazirmatn-Bold.woff2',
   '/fonts/Vazirmatn-Black.woff2',
