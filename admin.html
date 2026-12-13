@@ -2503,6 +2503,18 @@
       sendTimer = setTimeout(flushPendingUpdatesToServer, delay);
     }
 
+    let syncPulseTimer = null;
+    function showSyncPulse() {
+      const dot = document.getElementById('syncPulseDot');
+      if (!dot) return;
+      dot.classList.add('pulsing');
+      if (syncPulseTimer) clearTimeout(syncPulseTimer);
+      syncPulseTimer = setTimeout(() => {
+        dot.classList.remove('pulsing');
+        syncPulseTimer = null;
+      }, 650);
+    }
+
     async function flushPendingUpdatesToServer() {
       // If a network request is currently active, retry shortly and never drop pending updates!
       if (isRequestFlying) {
@@ -2521,9 +2533,10 @@
       const abortCtrl = new AbortController();
       const abortTimer = setTimeout(() => abortCtrl.abort(), 12000);
       let shouldRetryLater = false;
+      let res = null;
 
       try {
-        const res = await fetch('/api/prices', {
+        res = await fetch('/api/prices', {
           method: 'POST',
           headers: { 
             'Content-Type': 'application/json',
@@ -2534,17 +2547,6 @@
           signal: abortCtrl.signal
         });
         clearTimeout(abortTimer);
-
-        if (res.ok) {
-          showSyncPulse();
-          const banner = document.getElementById('offlineBanner');
-          if (banner) banner.style.display = 'none';
-        } else {
-          requeueFailedPayload(payload);
-          shouldRetryLater = true;
-          const banner = document.getElementById('offlineBanner');
-          if (banner) banner.style.display = 'block';
-        }
       } catch (e) {
         clearTimeout(abortTimer);
         requeueFailedPayload(payload);
@@ -2552,15 +2554,34 @@
         const banner = document.getElementById('offlineBanner');
         if (banner) banner.style.display = 'block';
         console.warn('Network sync notice:', e);
-      } finally {
-        isRequestFlying = false;
-        // If more changes arrived while request was in-flight, send immediately; if network failed, retry cleanly in 3s
-        if (shouldRetryLater) {
-          clearTimeout(retryTimer);
-          retryTimer = setTimeout(flushPendingUpdatesToServer, 3000);
-        } else if (Object.keys(pendingUpdates).length > 0) {
-          flushPendingUpdatesToServer();
+      }
+
+      if (res) {
+        if (res.ok) {
+          try { showSyncPulse(); } catch (e) {}
+          const banner = document.getElementById('offlineBanner');
+          if (banner) banner.style.display = 'none';
+          try {
+            const json = await res.json();
+            if (json && json.data) {
+              localStorage.setItem('nadimi_admin_cached_state', JSON.stringify(json.data));
+            }
+          } catch (e) {}
+        } else {
+          requeueFailedPayload(payload);
+          shouldRetryLater = true;
+          const banner = document.getElementById('offlineBanner');
+          if (banner) banner.style.display = 'block';
         }
+      }
+
+      isRequestFlying = false;
+      // If more changes arrived while request was in-flight, send immediately; if network failed, retry cleanly in 3s
+      if (shouldRetryLater) {
+        clearTimeout(retryTimer);
+        retryTimer = setTimeout(flushPendingUpdatesToServer, 3000);
+      } else if (Object.keys(pendingUpdates).length > 0) {
+        flushPendingUpdatesToServer();
       }
     }
 
