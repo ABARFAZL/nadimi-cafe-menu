@@ -1422,6 +1422,382 @@
     border-radius: 8px;
   }
 
+  /* ================= ABAR ECOSYSTEM: LIQUID GLASS UPGRADE ================= */
+  :root {
+    --lg-bg-thin: rgba(255, 255, 255, 0.08);
+    --lg-bg-regular: rgba(24, 28, 40, 0.58);
+    --lg-bg-thick: rgba(18, 22, 34, 0.82);
+    --lg-bg-recessed: rgba(0, 0, 0, 0.42);
+    --lg-bg-inner-item: rgba(255, 255, 255, 0.055);
+    --lg-border-color: rgba(255, 255, 255, 0.14);
+    --lg-border-subtle: rgba(255, 255, 255, 0.07);
+    --lg-specular-rim: inset 0 1px 1px rgba(255, 255, 255, 0.24), inset 0 -1px 1px rgba(255, 255, 255, 0.05);
+    --lg-blur-thin: blur(12px) saturate(165%);
+    --lg-blur-regular: blur(22px) saturate(185%);
+    --lg-blur-thick: blur(34px) saturate(200%);
+    --lg-spring: cubic-bezier(0.22, 1.24, 0.36, 1);
+  }
+
+  [dir="rtl"], [dir="rtl"] * {
+    letter-spacing: 0 !important;
+  }
+
+  .lg-icon {
+    width: 18px;
+    height: 18px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+  }
+
+  /* Tactile Squish */
+  .lg-pressable {
+    transition: transform 0.16s var(--lg-spring), background 0.2s ease, border-color 0.2s ease;
+  }
+  .lg-pressable:active {
+    transform: scale(0.94);
+  }
+
+  /* SyncStatusBadge (3 States: synced, syncing, offline) */
+  .sync-status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: 9999px;
+    font-size: 10.5px;
+    font-weight: 800;
+    border: 1px solid rgba(16, 185, 129, 0.35);
+    background: rgba(16, 185, 129, 0.14);
+    color: #34d399;
+    cursor: pointer;
+    box-shadow: var(--lg-specular-rim);
+    transition: all 0.25s ease;
+    white-space: nowrap;
+  }
+  .sync-status-badge[data-state="syncing"] {
+    border-color: rgba(56, 189, 248, 0.45);
+    background: rgba(56, 189, 248, 0.16);
+    color: #38bdf8;
+  }
+  .sync-status-badge[data-state="offline"] {
+    border-color: rgba(245, 158, 11, 0.5);
+    background: rgba(245, 158, 11, 0.18);
+    color: #fbbf24;
+  }
+  .sync-status-badge[data-state="syncing"] .sync-badge-icon {
+    animation: lgSpin 1s linear infinite;
+  }
+  @keyframes lgSpin {
+    to { transform: rotate(360deg); }
+  }
+
+  /* Header In-Place Expanding Search */
+  .header-search-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 12px;
+    border: 1px solid var(--lg-border-color);
+    background: var(--lg-bg-thin);
+    color: var(--text-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: var(--lg-specular-rim);
+    transition: transform 0.25s var(--lg-spring), background 0.2s;
+  }
+  .header-search-btn.open .lg-icon {
+    transform: rotate(90deg);
+  }
+  .header-search-drawer {
+    overflow: hidden;
+    max-height: 0;
+    opacity: 0;
+    transition: max-height 0.28s var(--lg-spring), opacity 0.2s ease, margin 0.2s ease;
+    padding: 0 14px;
+  }
+  .header-search-drawer.open {
+    max-height: 60px;
+    opacity: 1;
+    margin-top: 8px;
+  }
+  .lg-recessed-input {
+    width: 100%;
+    background: var(--lg-bg-recessed);
+    border: 1px solid var(--lg-border-subtle);
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.35);
+    border-radius: 14px;
+    padding: 9px 14px;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 12.5px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .lg-recessed-input:focus {
+    border-color: rgba(56, 189, 248, 0.65);
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.35), 0 0 0 3px rgba(56, 189, 248, 0.16);
+  }
+
+  /* Compact KPI Summary Strip */
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .kpi-card {
+    background: var(--lg-bg-regular);
+    border: 1px solid var(--lg-border-color);
+    box-shadow: var(--lg-specular-rim), 0 6px 18px rgba(0, 0, 0, 0.22);
+    border-radius: 16px;
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .kpi-label {
+    font-size: 9.5px;
+    font-weight: 700;
+    color: var(--text-secondary);
+  }
+  .kpi-value {
+    font-size: 14px;
+    font-weight: 900;
+    color: var(--text-primary);
+  }
+
+  /* 60fps Glass Cards (No Double-Blur on Inner Rows) */
+  .compact-card.accordion-card {
+    background: var(--lg-bg-regular) !important;
+    border: 1px solid var(--lg-border-color) !important;
+    box-shadow: var(--lg-specular-rim), 0 8px 24px rgba(0, 0, 0, 0.28) !important;
+    border-radius: 20px !important;
+  }
+  .price-rows-box {
+    background: var(--lg-bg-inner-item) !important;
+    border: 1px solid var(--lg-border-subtle) !important;
+    border-radius: 12px !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  /* Elastic Slider */
+  .font-scale-slider {
+    transition: transform 0.18s var(--lg-spring);
+  }
+  .font-scale-slider:active {
+    transform: scaleY(1.14);
+  }
+
+  /* Morphing Smart Save Button */
+  .smart-save-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    background: rgba(56, 189, 248, 0.16);
+    color: #e0f2fe;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: var(--lg-specular-rim);
+    transition: all 0.22s var(--lg-spring);
+  }
+  .smart-save-btn[data-state="saving"] {
+    border-color: rgba(56, 189, 248, 0.6);
+    background: rgba(56, 189, 248, 0.25);
+  }
+  .smart-save-btn[data-state="saved"] {
+    border-color: rgba(16, 185, 129, 0.6);
+    background: rgba(16, 185, 129, 0.22);
+    color: #a7f3d0;
+  }
+  .smart-save-btn[data-state="error"] {
+    border-color: rgba(239, 68, 68, 0.6);
+    background: rgba(239, 68, 68, 0.22);
+    color: #fecaca;
+  }
+
+  /* Floating Glass Bottom Nav with 0ms Sliding Pill */
+  .bottom-nav {
+    position: relative !important;
+    backdrop-filter: var(--lg-blur-thick) !important;
+    -webkit-backdrop-filter: var(--lg-blur-thick) !important;
+    background: var(--lg-bg-thick) !important;
+    border: 1px solid var(--lg-border-color) !important;
+    box-shadow: var(--lg-specular-rim), 0 14px 38px rgba(0, 0, 0, 0.55) !important;
+  }
+  .nav-pill-indicator {
+    position: absolute;
+    top: 5px;
+    height: 38px;
+    width: 48px;
+    border-radius: 20px;
+    background: rgba(255, 45, 85, 0.22);
+    border: 1px solid rgba(255, 45, 85, 0.45);
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.3);
+    transition: left 0.28s var(--lg-spring), width 0.28s var(--lg-spring), transform 0.2s ease;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .nav-item {
+    position: relative;
+    z-index: 1;
+  }
+  .nav-item.active {
+    background: transparent !important;
+    box-shadow: none !important;
+    color: #FF2D55 !important;
+  }
+  .nav-item.active .lg-icon {
+    transform: scale(1.18);
+    transition: transform 0.24s var(--lg-spring);
+  }
+
+  /* Landscape Mobile: Convert Bottom Dock to Right Vertical Glass Rail */
+  @media (orientation: landscape) and (max-height: 520px) {
+    body {
+      padding-right: 76px !important;
+      padding-bottom: 16px !important;
+    }
+    .bottom-nav-dock {
+      top: 50% !important;
+      bottom: auto !important;
+      left: auto !important;
+      right: 12px !important;
+      width: auto !important;
+      transform: translateY(-50%) !important;
+      padding: 0 !important;
+    }
+    .bottom-nav {
+      flex-direction: column !important;
+      min-width: 52px !important;
+      width: 52px !important;
+      height: auto !important;
+      padding: 10px 4px !important;
+      gap: 10px !important;
+    }
+    .nav-pill-indicator {
+      display: none !important;
+    }
+    .nav-item.active {
+      background: rgba(255, 45, 85, 0.22) !important;
+    }
+  }
+
+  /* Glass Bottom Sheet Modal (Add Item) */
+  .lg-sheet-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    z-index: 4000;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .lg-sheet-backdrop.open {
+    display: flex;
+  }
+  .lg-sheet {
+    width: 100%;
+    max-width: 430px;
+    background: var(--lg-bg-thick);
+    backdrop-filter: var(--lg-blur-thick);
+    -webkit-backdrop-filter: var(--lg-blur-thick);
+    border-top: 1px solid var(--lg-border-color);
+    border-radius: 26px 26px 0 0;
+    box-shadow: var(--lg-specular-rim), 0 -14px 40px rgba(0, 0, 0, 0.55);
+    padding: 14px 18px calc(22px + env(safe-area-inset-bottom, 0px)) 18px;
+    animation: sheetSlideUp 0.28s var(--lg-spring);
+  }
+  @keyframes sheetSlideUp {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+  }
+  .lg-sheet-handle {
+    width: 38px;
+    height: 4px;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.3);
+    margin: 0 auto 12px auto;
+  }
+
+  /* Hold-to-Confirm Delete Button */
+  .hold-del-btn {
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(239, 68, 68, 0.14);
+    color: #fca5a5;
+    border: 1px solid rgba(239, 68, 68, 0.35);
+    border-radius: 10px;
+    padding: 5px 11px;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .hold-del-fill {
+    position: absolute;
+    inset: 0;
+    width: 0%;
+    background: rgba(239, 68, 68, 0.45);
+    pointer-events: none;
+    transition: width 0.05s linear;
+  }
+
+  /* Undo Action Toast */
+  .undo-toast {
+    position: fixed;
+    bottom: calc(78px + env(safe-area-inset-bottom, 0px));
+    left: 50%;
+    transform: translateX(-50%) translateY(120%);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 4200;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 9px 14px;
+    border-radius: 9999px;
+    background: var(--lg-bg-thick);
+    backdrop-filter: var(--lg-blur-thick);
+    -webkit-backdrop-filter: var(--lg-blur-thick);
+    border: 1px solid var(--lg-border-color);
+    box-shadow: var(--lg-specular-rim), 0 12px 30px rgba(0, 0, 0, 0.5);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    transition: transform 0.3s var(--lg-spring), opacity 0.2s ease;
+  }
+  .undo-toast.show {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .undo-toast-btn {
+    background: rgba(56, 189, 248, 0.22);
+    border: 1px solid rgba(56, 189, 248, 0.5);
+    color: #7dd3fc;
+    border-radius: 9999px;
+    padding: 4px 10px;
+    font-size: 11px;
+    font-weight: 900;
+    cursor: pointer;
+  }
+
 </style>
 </head>
 <body class="theme-classic_grey">
@@ -1442,38 +1818,63 @@
     </div>
 
     <div style="display:flex; align-items:center; gap:6px;">
-      <div style="display:flex; align-items:center; gap:5px; background:rgba(16,185,129,0.12); padding:5px 8px; border-radius:8px; font-size:10px; font-weight:800; color:#10b981;">
-        <span class="sync-pulse-dot" id="syncPulseDot"></span>
-        <span>لایو</span>
-      </div>
-      <button class="header-tv-fs-btn" onclick="remoteToggleTvFullscreen()" title="فرمان تمام‌صفحه به تلویزیون">
-        ⛶ تمام‌صفحه TV
+      <button class="sync-status-badge lg-pressable" id="syncStatusBadge" data-state="synced" onclick="retrySyncNow()" title="وضعیت همگام‌سازی">
+        <svg class="lg-icon sync-badge-icon" style="width:13px;height:13px;" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+        <span id="syncStatusText">همگام</span>
       </button>
-      <!-- Smart Install Actions: ONLY visible if NOT installed as standalone! -->
+      <button class="header-search-btn lg-pressable" id="headerSearchBtn" onclick="toggleHeaderSearch()" title="جستجو">
+        <svg class="lg-icon" id="headerSearchIcon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </button>
+      <button class="header-tv-fs-btn lg-pressable" onclick="remoteToggleTvFullscreen()" title="تمام‌صفحه تلویزیون">
+        <svg class="lg-icon" style="width:14px;height:14px;" viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+        <span>تمام‌صفحه</span>
+      </button>
       <div class="install-actions" id="installActions">
-        <a href="/abarapp.mobileconfig" class="ios-profile-btn" title="نصب مستقیم پروفایل">
-          📲 نصب در آیفون
+        <a href="/abarapp.mobileconfig" class="ios-profile-btn lg-pressable" title="نصب در آیفون">
+          <svg class="lg-icon" style="width:13px;height:13px;" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>نصب</span>
         </a>
       </div>
     </div>
   </header>
 
+  <!-- In-Place Expanding Search Drawer -->
+  <div class="header-search-drawer" id="headerSearchDrawer">
+    <input type="text" id="searchInput" class="lg-recessed-input" placeholder="جستجوی سریع نوشیدنی..." oninput="renderItems()">
+  </div>
+
   <!-- Direct Shortcut to Nadimi TV Menu -->
-  <div class="menu-shortcut-bar">
-    <a href="/" target="_blank" rel="noopener" class="open-menu-shortcut-btn" title="باز کردن صفحه منوی کافه ندیمی">
+  <div class="menu-shortcut-bar" style="display:flex; gap:8px; align-items:center;">
+    <a href="/" target="_blank" rel="noopener" class="open-menu-shortcut-btn lg-pressable" style="flex:1;" title="باز کردن صفحه منوی کافه ندیمی">
       <span class="open-menu-shortcut-left">
-        <span>📺</span>
+        <svg class="lg-icon" style="width:16px;height:16px;color:#34d399;" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
         <span>ورود به صفحه منوی ندیمی</span>
       </span>
-      <span class="open-menu-shortcut-tag">باز کردن ←</span>
+      <span class="open-menu-shortcut-tag">باز کردن</span>
     </a>
+    <button class="smart-save-btn lg-pressable" id="smartSaveBtn" data-state="idle" onclick="triggerSmartSave()" title="ذخیره دستی فوری">
+      <svg class="lg-icon" style="width:14px;height:14px;" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+      <span id="smartSaveText">ذخیره</span>
+    </button>
   </div>
 
   <!-- ================= TAB 1: PRICING & SLIDER ================= -->
   <div class="tab-content active" id="tabPricing">
-    
-    <div class="search-wrap">
-      <input type="text" id="searchInput" class="search-input" placeholder="🔍 جستجوی سریع نوشیدنی..." oninput="renderItems()">
+
+    <!-- Compact KPI Summary Strip -->
+    <div class="kpi-strip">
+      <div class="kpi-card">
+        <span class="kpi-label">کل آیتم‌ها</span>
+        <span class="kpi-value" id="kpiTotalItems">۲۹</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">حالت پخش</span>
+        <span class="kpi-value" id="kpiLayoutMode" style="font-size:12px;">تک‌صفحه‌ای</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">وضعیت ابر</span>
+        <span class="kpi-value" id="kpiSyncMode" style="font-size:12px;color:#34d399;">متصل</span>
+      </div>
     </div>
 
     <div class="cat-scroll">
@@ -1798,19 +2199,58 @@
 
   </div>
 
-  <!-- Bottom Navigation Dock Container (100% Perfectly Centered on Mobile RTL) -->
+  <!-- Bottom Navigation Dock Container (Liquid Glass Capsule with 0ms Sliding Pill) -->
   <div class="bottom-nav-dock">
-    <nav class="bottom-nav">
+    <nav class="bottom-nav" id="bottomNav">
+      <div class="nav-pill-indicator" id="navPillIndicator"></div>
       <button class="nav-item active" onclick="switchTab('tabPricing', this)" title="قیمت‌ها و منو">
-        <span class="nav-icon">☕</span>
+        <svg class="lg-icon" viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
       </button>
       <button class="nav-item" onclick="switchTab('tabCategories', this)" title="دسته‌بندی‌ها">
-        <span class="nav-icon">🏷️</span>
+        <svg class="lg-icon" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
       </button>
       <button class="nav-item" onclick="switchTab('tabSettings', this)" title="ظاهر و تنظیمات">
-        <span class="nav-icon">🎨</span>
+        <svg class="lg-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
       </button>
     </nav>
+  </div>
+
+  <!-- Glass Bottom Sheet: Add Custom Item -->
+  <div class="lg-sheet-backdrop" id="addItemSheetBackdrop" onclick="closeAddItemSheet()">
+    <div class="lg-sheet" onclick="event.stopPropagation()">
+      <div class="lg-sheet-handle"></div>
+      <div style="font-size:14px; font-weight:900; margin-bottom:12px; color:#f8fafc;">افزودن آیتم جدید به منو</div>
+      <div class="form-group" style="margin-bottom:10px;">
+        <span class="form-label">نام نوشیدنی یا آیتم:</span>
+        <input type="text" id="sheetItemTitle" class="lg-recessed-input" placeholder="مثلاً: آیس کارامل ماکیاتو">
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:14px;">
+        <div>
+          <span class="form-label">قیمت (هزار تومان):</span>
+          <input type="number" id="sheetItemPrice" class="lg-recessed-input" value="120" min="0">
+        </div>
+        <div>
+          <span class="form-label">دسته‌بندی:</span>
+          <select id="sheetItemCat" class="lg-recessed-input" style="padding:8px 10px;">
+            <option value="hot">نوشیدنی گرم</option>
+            <option value="cold">نوشیدنی سرد</option>
+            <option value="espresso">اسپرسو بار</option>
+            <option value="matcha">ماچا</option>
+            <option value="tea">چای و دمنوش</option>
+          </select>
+        </div>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 2fr; gap:8px;">
+        <button onclick="closeAddItemSheet()" style="background:var(--lg-bg-thin); border:1px solid var(--lg-border-color); color:#cbd5e1; border-radius:12px; padding:10px; font-family:inherit; font-weight:800; cursor:pointer;">انصراف</button>
+        <button onclick="submitAddItemSheet()" class="action-btn lg-pressable" style="margin:0;">ثبت در منو</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Undo Action Toast -->
+  <div class="undo-toast" id="undoToast">
+    <span id="undoToastMsg">حذف انجام شد</span>
+    <button class="undo-toast-btn" onclick="undoLastDelete()">بازگشت</button>
   </div>
 
   <!-- Toast Box -->
@@ -2031,13 +2471,46 @@
       if (banner) banner.style.display = 'block';
     });
 
-    // Tab Switching
+    // Header Expanding Search
+    function toggleHeaderSearch() {
+      const drawer = document.getElementById('headerSearchDrawer');
+      const btn = document.getElementById('headerSearchBtn');
+      const inp = document.getElementById('searchInput');
+      if (!drawer || !btn) return;
+      const isOpen = drawer.classList.toggle('open');
+      btn.classList.toggle('open', isOpen);
+      if (isOpen && inp) {
+        setTimeout(() => inp.focus(), 120);
+      } else if (!isOpen && inp && inp.value) {
+        inp.value = '';
+        renderItems();
+      }
+    }
+
+    // Tab Switching with 0ms Liquid Pill Glide
+    function updateNavPill(btn) {
+      const pill = document.getElementById('navPillIndicator');
+      const nav = document.getElementById('bottomNav');
+      if (!pill || !nav || !btn) return;
+      pill.style.left = btn.offsetLeft + 'px';
+      pill.style.width = btn.offsetWidth + 'px';
+    }
+
     function switchTab(tabId, btn) {
       document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
       document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
-      document.getElementById(tabId).classList.add('active');
-      btn.classList.add('active');
+      const target = document.getElementById(tabId);
+      if (target) target.classList.add('active');
+      if (btn) {
+        btn.classList.add('active');
+        updateNavPill(btn);
+      }
     }
+
+    window.addEventListener('resize', () => {
+      const activeBtn = document.querySelector('.nav-item.active');
+      if (activeBtn) updateNavPill(activeBtn);
+    });
 
     // Accordion Control State
     const expandedItemIds = new Set();
@@ -2138,7 +2611,14 @@
         if (item.isCustom) {
           rows += `
             <div style="display:flex; justify-content:flex-end; margin-top:4px; padding-top:6px; border-top:1px dashed rgba(255,255,255,0.08);">
-              <button onclick="deleteCustomItem('${item.id}')" style="background:rgba(239,68,68,0.14); color:#fca5a5; border:1px solid rgba(239,68,68,0.3); border-radius:8px; padding:5px 12px; font-size:11px; font-weight:800; cursor:pointer;">🗑️ حذف این آیتم</button>
+              <button class="hold-del-btn"
+                onpointerdown="startHoldDelete(event, this, () => deleteCustomItem('${item.id}'))"
+                onpointerup="cancelHoldDelete(this)"
+                onpointerleave="cancelHoldDelete(this)"
+                onpointercancel="cancelHoldDelete(this)">
+                <span class="hold-del-fill"></span>
+                <span style="position:relative;z-index:1;">نگه دارید برای حذف</span>
+              </button>
             </div>
           `;
         }
@@ -2162,6 +2642,18 @@
       const countBadge = document.getElementById('itemsCountBadge');
       if (countBadge) {
         countBadge.innerText = `منوی کشویی (${visibleCount} آیتم)`;
+      }
+      updateKpiSummary(combined.length);
+    }
+
+    function updateKpiSummary(totalCount) {
+      const kpiItems = document.getElementById('kpiTotalItems');
+      if (kpiItems && totalCount !== undefined) {
+        kpiItems.textContent = String(totalCount);
+      }
+      const kpiLayout = document.getElementById('kpiLayoutMode');
+      if (kpiLayout) {
+        kpiLayout.textContent = appState.displayLayout === 'two_page' ? 'چرخشی ۲ صفحه‌ای' : 'تک‌صفحه‌ای';
       }
     }
 
@@ -2287,10 +2779,18 @@
     }
 
     function deleteCat(id) {
+      const removed = (appState.customCategories || []).find(c => c.id === id);
       appState.customCategories = appState.customCategories.filter(c => c.id !== id);
       renderCategoriesList();
-      showToast('دسته‌بندی حذف شد');
       sendPartialUpdate({ customCategories: appState.customCategories }, 0);
+      if (removed) {
+        showUndoToast('دسته «' + removed.title + '» حذف شد', () => {
+          appState.customCategories.push(removed);
+          renderCategoriesList();
+          sendPartialUpdate({ customCategories: appState.customCategories }, 0);
+          showToast('دسته بازگردانده شد');
+        });
+      }
     }
 
     function markDirty() {
@@ -2420,38 +2920,109 @@
       showToast('اندازه متن پنل تنظیم شد');
     }
 
-    // Modal Add Item & Delete Custom Item
+    // Glass Bottom Sheet Add Item & Hold-to-Confirm + Undo Delete
+    let lastDeletedRecord = null;
+    let undoToastTimer = null;
+    let holdDeleteTimer = null;
+    let holdDeleteInterval = null;
+
+    function startHoldDelete(e, btn, onComplete) {
+      if (e) e.stopPropagation();
+      cancelHoldDelete(btn);
+      const fill = btn.querySelector('.hold-del-fill');
+      const start = Date.now();
+      const duration = 850;
+      holdDeleteInterval = setInterval(() => {
+        const pct = Math.min(100, ((Date.now() - start) / duration) * 100);
+        if (fill) fill.style.width = pct + '%';
+      }, 30);
+      holdDeleteTimer = setTimeout(() => {
+        cancelHoldDelete(btn);
+        if (typeof onComplete === 'function') onComplete();
+      }, duration);
+    }
+
+    function cancelHoldDelete(btn) {
+      if (holdDeleteTimer) { clearTimeout(holdDeleteTimer); holdDeleteTimer = null; }
+      if (holdDeleteInterval) { clearInterval(holdDeleteInterval); holdDeleteInterval = null; }
+      if (btn) {
+        const fill = btn.querySelector('.hold-del-fill');
+        if (fill) fill.style.width = '0%';
+      }
+    }
+
+    function showUndoToast(msg, restoreFn) {
+      lastDeletedRecord = restoreFn;
+      const box = document.getElementById('undoToast');
+      const txt = document.getElementById('undoToastMsg');
+      if (!box || !txt) return;
+      txt.textContent = msg;
+      box.classList.add('show');
+      if (undoToastTimer) clearTimeout(undoToastTimer);
+      undoToastTimer = setTimeout(() => {
+        box.classList.remove('show');
+        lastDeletedRecord = null;
+      }, 5000);
+    }
+
+    function undoLastDelete() {
+      const box = document.getElementById('undoToast');
+      if (box) box.classList.remove('show');
+      if (undoToastTimer) clearTimeout(undoToastTimer);
+      if (typeof lastDeletedRecord === 'function') {
+        lastDeletedRecord();
+        lastDeletedRecord = null;
+      }
+    }
+
     function openAddItemModal() {
-      const titleRaw = prompt('نام آیتم جدید:');
-      if (titleRaw === null) return;
-      const title = titleRaw.trim();
-      if (!title) return;
+      const bd = document.getElementById('addItemSheetBackdrop');
+      const titleInp = document.getElementById('sheetItemTitle');
+      const priceInp = document.getElementById('sheetItemPrice');
+      if (titleInp) titleInp.value = '';
+      if (priceInp) priceInp.value = '120';
+      if (bd) bd.classList.add('open');
+      if (titleInp) setTimeout(() => titleInp.focus(), 140);
+    }
 
-      const priceRaw = prompt('قیمت (به هزار تومان):', '100');
-      if (priceRaw === null) return;
-      const parsedPrice = parseInt(priceRaw, 10);
+    function closeAddItemSheet() {
+      const bd = document.getElementById('addItemSheetBackdrop');
+      if (bd) bd.classList.remove('open');
+    }
+
+    function submitAddItemSheet() {
+      const titleRaw = (document.getElementById('sheetItemTitle')?.value || '').trim();
+      if (!titleRaw) {
+        showToast('لطفاً نام آیتم را وارد کنید');
+        return;
+      }
+      const parsedPrice = parseInt(document.getElementById('sheetItemPrice')?.value || '100', 10);
       const price = Math.max(0, Number.isNaN(parsedPrice) ? 100 : parsedPrice);
+      const cat = document.getElementById('sheetItemCat')?.value || 'hot';
 
-      const catRaw = prompt('دسته‌بندی (espresso, hot, cold, matcha, tea):', 'hot');
-      if (catRaw === null) return;
-      const cat = catRaw.trim() || 'hot';
-
-      const newItem = { id: 'custom_' + Date.now(), title, price, category: cat };
+      const newItem = { id: 'custom_' + Date.now(), title: titleRaw, price, category: cat };
       if (!Array.isArray(appState.customItems)) appState.customItems = [];
       appState.customItems.push(newItem);
       appState.prices[newItem.id] = price;
+      closeAddItemSheet();
       renderItems();
-      showToast('✓ آیتم «' + title + '» با موفقیت افزوده شد');
+      showToast('آیتم «' + titleRaw + '» افزوده شد');
       sendPartialUpdate({ customItems: appState.customItems, prices: { [newItem.id]: price } }, 0);
     }
 
     function deleteCustomItem(itemId) {
-      if (!confirm('آیا از حذف این آیتم از منو مطمئن هستید؟')) return;
+      const removed = (appState.customItems || []).find(ci => ci.id === itemId);
+      if (!removed) return;
       appState.customItems = (appState.customItems || []).filter(ci => ci.id !== itemId);
       expandedItemIds.delete(itemId);
       renderItems();
-      showToast('آیتم از منو حذف شد');
       sendPartialUpdate({ customItems: appState.customItems }, 0);
+      showUndoToast('آیتم «' + removed.title + '» حذف شد', () => {
+        appState.customItems.push(removed);
+        renderItems();
+        sendPartialUpdate({ customItems: appState.customItems }, 0);
+        showToast('آیتم بازگردانده شد');
+      });
     }
 
     // Targeted Partial Auto-Save Engine (100% Isolated Updates - High-Performance Coalescing Queue with Offline Recovery)
@@ -2503,8 +3074,55 @@
       sendTimer = setTimeout(flushPendingUpdatesToServer, delay);
     }
 
+    function setSyncBadgeState(state, queuedCount = 0) {
+      const badge = document.getElementById('syncStatusBadge');
+      const txt = document.getElementById('syncStatusText');
+      const kpiSync = document.getElementById('kpiSyncMode');
+      if (badge) badge.setAttribute('data-state', state);
+      if (txt) {
+        if (state === 'syncing') txt.textContent = 'در حال ارسال';
+        else if (state === 'offline') txt.textContent = queuedCount > 0 ? `در صف (${queuedCount})` : 'آفلاین';
+        else txt.textContent = 'همگام';
+      }
+      if (kpiSync) {
+        if (state === 'syncing') { kpiSync.textContent = 'در حال ارسال'; kpiSync.style.color = '#38bdf8'; }
+        else if (state === 'offline') { kpiSync.textContent = 'آفلاین'; kpiSync.style.color = '#fbbf24'; }
+        else { kpiSync.textContent = 'متصل'; kpiSync.style.color = '#34d399'; }
+      }
+    }
+
+    function retrySyncNow() {
+      if (Object.keys(pendingUpdates).length > 0) {
+        flushPendingUpdatesToServer();
+      } else {
+        syncAdminFromServerSilent();
+      }
+    }
+
+    let smartSaveResetTimer = null;
+    function setSmartSaveState(state) {
+      const btn = document.getElementById('smartSaveBtn');
+      const txt = document.getElementById('smartSaveText');
+      if (!btn || !txt) return;
+      btn.setAttribute('data-state', state);
+      if (state === 'saving') txt.textContent = 'در حال ذخیره...';
+      else if (state === 'saved') txt.textContent = 'ذخیره شد';
+      else if (state === 'error') txt.textContent = 'خطا';
+      else txt.textContent = 'ذخیره';
+      if (smartSaveResetTimer) clearTimeout(smartSaveResetTimer);
+      if (state === 'saved' || state === 'error') {
+        smartSaveResetTimer = setTimeout(() => setSmartSaveState('idle'), 2000);
+      }
+    }
+
+    async function triggerSmartSave() {
+      setSmartSaveState('saving');
+      await saveAllToServer();
+    }
+
     let syncPulseTimer = null;
     function showSyncPulse() {
+      setSyncBadgeState('synced');
       const dot = document.getElementById('syncPulseDot');
       if (!dot) return;
       dot.classList.add('pulsing');
@@ -2529,6 +3147,7 @@
       const payload = { ...pendingUpdates, clientTime: Date.now() };
       pendingUpdates = {}; // Snapshot atomically
       isRequestFlying = true;
+      setSyncBadgeState('syncing');
 
       const abortCtrl = new AbortController();
       const abortTimer = setTimeout(() => abortCtrl.abort(), 12000);
@@ -2559,6 +3178,7 @@
       if (res) {
         if (res.ok) {
           try { showSyncPulse(); } catch (e) {}
+          setSmartSaveState('saved');
           const banner = document.getElementById('offlineBanner');
           if (banner) banner.style.display = 'none';
           try {
@@ -2570,9 +3190,14 @@
         } else {
           requeueFailedPayload(payload);
           shouldRetryLater = true;
+          setSyncBadgeState('offline', Object.keys(pendingUpdates).length);
+          setSmartSaveState('error');
           const banner = document.getElementById('offlineBanner');
           if (banner) banner.style.display = 'block';
         }
+      } else {
+        setSyncBadgeState('offline', Object.keys(pendingUpdates).length);
+        setSmartSaveState('error');
       }
 
       isRequestFlying = false;
@@ -2623,15 +3248,19 @@
         });
 
         if (res.ok) {
-          showToast('✓ تمام تغییرات، تم و قیمت‌ها روی تلویزیون لایو شدند!');
+          setSmartSaveState('saved');
+          setSyncBadgeState('synced');
+          showToast('تمام تغییرات، تم و قیمت‌ها روی تلویزیون اعمال شدند');
           const banner = document.getElementById('offlineBanner');
           if (banner) banner.style.display = 'none';
           if (navigator.vibrate) navigator.vibrate([20, 50, 20]);
         } else {
-          showToast('⚠️ سرور پاسخ نداد، دوباره تلاش کنید');
+          setSmartSaveState('error');
+          showToast('سرور پاسخ نداد، دوباره تلاش کنید');
         }
       } catch (err) {
-        showToast('⚠️ خطا در ارتباط با سرور (بررسی اتصال اینترنت)');
+        setSmartSaveState('error');
+        showToast('خطا در ارتباط با سرور (بررسی اتصال اینترنت)');
       }
     }
 
@@ -2822,6 +3451,10 @@
     });
 
     initApp();
+    setTimeout(() => {
+      const activeBtn = document.querySelector('.nav-item.active');
+      if (activeBtn) updateNavPill(activeBtn);
+    }, 50);
 
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
