@@ -1798,6 +1798,136 @@
     cursor: pointer;
   }
 
+  /* ================= FULL LIQUID GLASS UNIFICATION (ALL TABS, SLIDERS, CHIPS, ACCORDIONS) ================= */
+  /* 1. Control Center Glass Sliders */
+  .font-scale-slider {
+    -webkit-appearance: none !important;
+    appearance: none !important;
+    width: 100% !important;
+    height: 26px !important;
+    border-radius: 9999px !important;
+    background: var(--lg-bg-recessed) !important;
+    border: 1px solid var(--lg-border-subtle) !important;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.4) !important;
+    overflow: hidden !important;
+    cursor: pointer !important;
+    margin: 10px 0 !important;
+    transition: transform 0.2s var(--lg-spring) !important;
+  }
+  .font-scale-slider:active {
+    transform: scaleY(1.12) !important;
+  }
+  .font-scale-slider::-webkit-slider-thumb {
+    -webkit-appearance: none !important;
+    width: 22px !important;
+    height: 26px !important;
+    border-radius: 9999px !important;
+    background: rgba(255, 255, 255, 0.96) !important;
+    box-shadow: -420px 0 0 409px rgba(56, 189, 248, 0.85) !important;
+    cursor: pointer !important;
+  }
+
+  /* 2. Settings Accordions, Theme Cards, Font Chips, Mode Switches */
+  .settings-acc-card {
+    background: var(--lg-bg-regular) !important;
+    border: 1px solid var(--lg-border-color) !important;
+    border-radius: 22px !important;
+    box-shadow: var(--lg-specular-rim), 0 8px 24px rgba(0, 0, 0, 0.28) !important;
+  }
+  .settings-acc-card.open {
+    border-color: rgba(56, 189, 248, 0.45) !important;
+  }
+  .settings-acc-body {
+    background: var(--lg-bg-inner-item) !important;
+    border-top: 1px solid var(--lg-border-subtle) !important;
+  }
+  .settings-acc-summary {
+    border-radius: 9999px !important;
+    background: var(--lg-bg-thin) !important;
+    border: 1px solid var(--lg-border-color) !important;
+    box-shadow: var(--lg-specular-rim) !important;
+  }
+  .theme-card-choice, .font-chip {
+    background: var(--lg-bg-thin) !important;
+    border: 1px solid var(--lg-border-subtle) !important;
+    border-radius: 14px !important;
+    box-shadow: var(--lg-specular-rim) !important;
+    transition: transform 0.16s var(--lg-spring), border-color 0.2s, background 0.2s !important;
+  }
+  .theme-card-choice:active, .font-chip:active {
+    transform: scale(0.95) !important;
+  }
+  .theme-card-choice.active, .font-chip.active {
+    background: rgba(56, 189, 248, 0.2) !important;
+    border-color: rgba(56, 189, 248, 0.6) !important;
+  }
+  .mode-switch-group {
+    background: var(--lg-bg-recessed) !important;
+    border: 1px solid var(--lg-border-subtle) !important;
+    border-radius: 14px !important;
+    padding: 4px !important;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.35) !important;
+  }
+  .mode-btn {
+    border-radius: 10px !important;
+    transition: transform 0.16s var(--lg-spring), background 0.2s !important;
+  }
+  .mode-btn:active { transform: scale(0.95) !important; }
+
+  /* 3. Category Filter Pills, Tab 2 Boxes, Inputs & Buttons */
+  .cat-btn, .suggest-chip, .font-preset-btn, .accordion-tool-btn, .font-step-btn {
+    background: var(--lg-bg-thin) !important;
+    border: 1px solid var(--lg-border-subtle) !important;
+    border-radius: 9999px !important;
+    box-shadow: var(--lg-specular-rim) !important;
+    transition: transform 0.16s var(--lg-spring), background 0.2s, border-color 0.2s !important;
+  }
+  .cat-btn:active, .suggest-chip:active, .font-preset-btn:active, .accordion-tool-btn:active, .font-step-btn:active {
+    transform: scale(0.94) !important;
+  }
+  .cat-btn.active, .font-preset-btn.active {
+    background: rgba(56, 189, 248, 0.24) !important;
+    border-color: rgba(56, 189, 248, 0.65) !important;
+    color: #ffffff !important;
+  }
+  .section-box {
+    background: var(--lg-bg-regular) !important;
+    border: 1px solid var(--lg-border-color) !important;
+    border-radius: 22px !important;
+    box-shadow: var(--lg-specular-rim), 0 8px 24px rgba(0, 0, 0, 0.25) !important;
+  }
+  .text-input, .time-pick {
+    background: var(--lg-bg-recessed) !important;
+    border: 1px solid var(--lg-border-subtle) !important;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.35) !important;
+    border-radius: 12px !important;
+    color: #ffffff !important;
+  }
+  .action-btn {
+    border-radius: 14px !important;
+    box-shadow: var(--lg-specular-rim), 0 8px 20px rgba(56, 189, 248, 0.25) !important;
+    transition: transform 0.16s var(--lg-spring) !important;
+  }
+  .action-btn:active { transform: scale(0.96) !important; }
+
+  /* 4. Price Controller & Stepper Buttons */
+  .liquid-price-controller {
+    background: var(--lg-bg-recessed) !important;
+    border: 1px solid var(--lg-border-subtle) !important;
+    border-radius: 14px !important;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.35) !important;
+  }
+  .liquid-btn-step {
+    background: var(--lg-bg-thin) !important;
+    border: 1px solid var(--lg-border-color) !important;
+    border-radius: 10px !important;
+    box-shadow: var(--lg-specular-rim) !important;
+    transition: transform 0.14s var(--lg-spring), background 0.15s !important;
+  }
+  .liquid-btn-step:active {
+    transform: scale(0.88) !important;
+  }
+
 </style>
 </head>
 <body class="theme-classic_grey">
