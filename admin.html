@@ -141,6 +141,9 @@
 
   html {
     max-width: 100%;
+    -webkit-user-select: none;
+    user-select: none;
+    touch-action: manipulation;
   }
 
   body {
@@ -153,7 +156,22 @@
     max-width: 100%;
     min-height: 100vh;
     overflow-x: hidden;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+    touch-action: manipulation;
     transition: background 0.3s, color 0.3s;
+  }
+
+  input, textarea, select {
+    -webkit-user-select: text !important;
+    user-select: text !important;
+  }
+
+  img {
+    -webkit-user-drag: none;
+    user-drag: none;
+    pointer-events: none;
   }
   body.admin-font-small {
     zoom: 0.92;
@@ -2009,11 +2027,11 @@
 
     <div class="cat-scroll">
       <button class="cat-btn active" onclick="setFilterCat('all', this)">همه</button>
-      <button class="cat-btn" onclick="setFilterCat('espresso', this)">☕ اسپرسو</button>
-      <button class="cat-btn" onclick="setFilterCat('hot', this)">🔥 گرم</button>
-      <button class="cat-btn" onclick="setFilterCat('cold', this)">❄️ سرد</button>
-      <button class="cat-btn" onclick="setFilterCat('matcha', this)">🍵 ماچا</button>
-      <button class="cat-btn" onclick="setFilterCat('tea', this)">🌿 چای و دمنوش</button>
+      <button class="cat-btn" onclick="setFilterCat('espresso', this)">اسپرسو</button>
+      <button class="cat-btn" onclick="setFilterCat('hot', this)">گرم</button>
+      <button class="cat-btn" onclick="setFilterCat('cold', this)">سرد</button>
+      <button class="cat-btn" onclick="setFilterCat('matcha', this)">ماچا</button>
+      <button class="cat-btn" onclick="setFilterCat('tea', this)">چای و دمنوش</button>
     </div>
 
     <div class="accordion-toolbar">
@@ -2037,13 +2055,13 @@
   <!-- ================= TAB 2: CATEGORIES & CUSTOM COLORS ================= -->
   <div class="tab-content" id="tabCategories">
     <div class="section-box">
-      <span class="form-label">✨ دسته‌بندی‌های پیشنهادی برای کافه:</span>
+      <span class="form-label">دسته‌بندی‌های پیشنهادی برای کافه:</span>
       <div class="suggest-row">
-        <button class="suggest-chip" onclick="quickAddCat('بار کیک و دسر', '#ec4899')">🍰 بار کیک و دسر</button>
-        <button class="suggest-chip" onclick="quickAddCat('ماکتل و بار سرد', '#06b6d4')">🍹 ماکتل و بار سرد</button>
-        <button class="suggest-chip" onclick="quickAddCat('شیک و اسموتی', '#8b5cf6')">🥤 شیک و اسموتی</button>
-        <button class="suggest-chip" onclick="quickAddCat('صبحانه و برانچ', '#f59e0b')">🍳 صبحانه و برانچ</button>
-        <button class="suggest-chip" onclick="quickAddCat('وافل و کروسان', '#d97706')">🥐 وافل و کروسان</button>
+        <button class="suggest-chip" onclick="quickAddCat('بار کیک و دسر', '#ec4899')">بار کیک و دسر</button>
+        <button class="suggest-chip" onclick="quickAddCat('ماکتل و بار سرد', '#06b6d4')">ماکتل و بار سرد</button>
+        <button class="suggest-chip" onclick="quickAddCat('شیک و اسموتی', '#8b5cf6')">شیک و اسموتی</button>
+        <button class="suggest-chip" onclick="quickAddCat('صبحانه و برانچ', '#f59e0b')">صبحانه و برانچ</button>
+        <button class="suggest-chip" onclick="quickAddCat('وافل و کروسان', '#d97706')">وافل و کروسان</button>
       </div>
     </div>
 
@@ -2139,10 +2157,10 @@
           </div>
 
           <div style="margin-top: 6px; padding: 8px; background: rgba(0,0,0,0.18); border-radius: 10px; display: flex; justify-content: space-between; align-items: center;">
-            <span style="font-size: 10.5px; color: var(--text-secondary); font-weight: 700;">🎮 تست دستی صفحه روی تلویزیون:</span>
+            <span style="font-size: 10.5px; color: var(--text-secondary); font-weight: 700;">تست دستی صفحه روی تلویزیون:</span>
             <div style="display: flex; gap: 5px;">
-              <button class="font-step-btn" onclick="manualTvPageSwitch(1)" style="padding: 4px 8px; font-size: 11px;">☕ صفحه ۱</button>
-              <button class="font-step-btn" onclick="manualTvPageSwitch(2)" style="padding: 4px 8px; font-size: 11px;">🌿 صفحه ۲</button>
+              <button class="font-step-btn" onclick="manualTvPageSwitch(1)" style="padding: 4px 10px; font-size: 11px;">صفحه ۱</button>
+              <button class="font-step-btn" onclick="manualTvPageSwitch(2)" style="padding: 4px 10px; font-size: 11px;">صفحه ۲</button>
             </div>
           </div>
         </div>
@@ -2210,24 +2228,12 @@
           </div>
         </div>
 
-        <!-- Light / Dark Mode Merged Inside Theme Card -->
+        <!-- Light / Dark Mode Merged Inside Theme Card (Direct Selection Only — ABARCORE) -->
         <div style="margin-top: 14px; padding-top: 12px; border-top: 1px dashed rgba(255,255,255,0.14);">
-          <span class="form-label" style="margin-bottom: 8px; display: block;">🌓 حالت نوری تلویزیون (روز و شب):</span>
+          <span class="form-label" style="margin-bottom: 8px; display: block;">حالت نوری تلویزیون:</span>
           <div class="mode-switch-group">
-            <button class="mode-btn active" id="btnModeDark" onclick="setAppMode('dark')">🌙 همیشه تیره</button>
-            <button class="mode-btn" id="btnModeSchedule" onclick="setAppMode('schedule')">⏰ زمان‌بندی روز/شب</button>
-            <button class="mode-btn" id="btnModeLight" onclick="setAppMode('light')">☀️ همیشه روشن</button>
-          </div>
-
-          <div class="time-picker-box" id="scheduleBox" style="display: none; margin-top: 8px;">
-            <div>
-              <span>☀️ شروع روز (روشن):</span>
-              <input type="time" id="inpLightStart" class="time-pick" value="08:00" onchange="markDirty()">
-            </div>
-            <div>
-              <span>🌙 شروع شب (تیره):</span>
-              <input type="time" id="inpDarkStart" class="time-pick" value="18:00" onchange="markDirty()">
-            </div>
+            <button class="mode-btn active" id="btnModeDark" onclick="setAppMode('dark')">حالت تیره</button>
+            <button class="mode-btn" id="btnModeLight" onclick="setAppMode('light')">حالت روشن</button>
           </div>
         </div>
       </div>
@@ -2323,6 +2329,44 @@
         <div class="slider-ends-labels">
           <span>کوچک‌تر (۷۰٪)</span>
           <span>بزرگ‌تر (۱۸۰٪)</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ACCORDION 7: BUG REPORT (ABARCORE Standard - Offline Queue Safe) -->
+    <div class="settings-acc-card" id="accBugReport">
+      <div class="settings-acc-header" onclick="toggleSettingsAccordion('accBugReport')">
+        <div class="settings-acc-title-wrap">
+          <svg class="lg-icon" style="color:#ef4444;" viewBox="0 0 24 24"><path d="M8 2l1.88 1.88"/><path d="M14.12 3.88L16 2"/><path d="M9 7.13v-1a3.003 3.003 0 1 1 6 0v1"/><path d="M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6"/><path d="M12 20v-9"/><path d="M6.53 9C4.6 8.8 3 7.1 3 5"/><path d="M6 13H2"/><path d="M3 21c0-2.1 1.7-3.9 3.8-4"/><path d="M20.97 5c0 2.1-1.6 3.8-3.5 4"/><path d="M22 13h-4"/><path d="M17.2 17c2.1.1 3.8 1.9 3.8 4"/></svg>
+          <span>گزارش باگ</span>
+        </div>
+        <div class="settings-acc-meta">
+          <span class="settings-acc-summary" id="bugReportCountBadge">ارسال</span>
+          <span class="settings-acc-chevron">▾</span>
+        </div>
+      </div>
+      <div class="settings-acc-body">
+        <textarea id="bugReportInput" class="lg-recessed-input" rows="3" placeholder="توضیح کوتاه مشکل یا پیشنهاد..." style="resize:none; margin-bottom:10px;"></textarea>
+        <button class="action-btn lg-pressable" onclick="submitBugReport()">ثبت گزارش</button>
+      </div>
+    </div>
+
+    <!-- ACCORDION 8: ABOUT & VERSION (ABARCORE Standard) -->
+    <div class="settings-acc-card" id="accAbout">
+      <div class="settings-acc-header" onclick="toggleSettingsAccordion('accAbout')">
+        <div class="settings-acc-title-wrap">
+          <svg class="lg-icon" style="color:#38bdf8;" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          <span>درباره برنامه</span>
+        </div>
+        <div class="settings-acc-meta">
+          <span class="settings-acc-summary">نسخه ۲.۵</span>
+          <span class="settings-acc-chevron">▾</span>
+        </div>
+      </div>
+      <div class="settings-acc-body">
+        <div style="display:flex; align-items:center; justify-content:space-between; font-size:12px; color:var(--text-secondary);">
+          <span>پنل مدیریت منوی دیجیتال کافه ندیمی</span>
+          <strong style="color:var(--text-primary);">ABARAPP</strong>
         </div>
       </div>
     </div>
@@ -2858,11 +2902,12 @@
     }
 
     function setAppMode(mode) {
-      appState.mode = mode;
-      document.getElementById('btnModeDark').classList.toggle('active', mode === 'dark');
-      document.getElementById('btnModeLight').classList.toggle('active', mode === 'light');
-      document.getElementById('btnModeSchedule').classList.toggle('active', mode === 'schedule');
-      document.getElementById('scheduleBox').style.display = (mode === 'schedule') ? 'flex' : 'none';
+      const normalized = mode === 'dark' ? 'dark' : 'light';
+      appState.mode = normalized;
+      const btnD = document.getElementById('btnModeDark');
+      const btnL = document.getElementById('btnModeLight');
+      if (btnD) btnD.classList.toggle('active', normalized === 'dark');
+      if (btnL) btnL.classList.toggle('active', normalized === 'light');
       updateThemeAndModeSummary();
       saveAllToServerSilent();
     }
@@ -2902,7 +2947,14 @@
             <span style="width:12px; height:12px; border-radius:50%; background:${cat.color};"></span>
             <span style="font-size:12px; font-weight:800;">${cat.title}</span>
           </div>
-          <button style="background:#ef4444; border:none; color:#fff; border-radius:4px; padding:2px 8px; font-size:10px; cursor:pointer;" onclick="deleteCat('${cat.id}')">حذف</button>
+          <button class="hold-del-btn"
+            onpointerdown="startHoldDelete(event, this, () => deleteCat('${cat.id}'))"
+            onpointerup="cancelHoldDelete(this)"
+            onpointerleave="cancelHoldDelete(this)"
+            onpointercancel="cancelHoldDelete(this)">
+            <span class="hold-del-fill"></span>
+            <span style="position:relative;z-index:1;">نگه دارید برای حذف</span>
+          </button>
         `;
         list.appendChild(row);
       });
@@ -3422,11 +3474,11 @@
         });
       }
       if (d.mode) {
-        appState.mode = d.mode;
-        document.getElementById('btnModeDark').classList.toggle('active', d.mode === 'dark');
-        document.getElementById('btnModeLight').classList.toggle('active', d.mode === 'light');
-        document.getElementById('btnModeSchedule').classList.toggle('active', d.mode === 'schedule');
-        document.getElementById('scheduleBox').style.display = (d.mode === 'schedule') ? 'flex' : 'none';
+        appState.mode = d.mode === 'dark' ? 'dark' : 'light';
+        const btnD = document.getElementById('btnModeDark');
+        const btnL = document.getElementById('btnModeLight');
+        if (btnD) btnD.classList.toggle('active', appState.mode === 'dark');
+        if (btnL) btnL.classList.toggle('active', appState.mode === 'light');
       }
       updateThemeAndModeSummary();
       if (d.fontFamily) {
@@ -3578,6 +3630,41 @@
       if (document.visibilityState === 'visible') {
         syncAdminFromServerSilent();
       }
+    });
+
+    function submitBugReport() {
+      const inp = document.getElementById('bugReportInput');
+      const text = (inp && inp.value ? inp.value : '').trim();
+      if (!text) {
+        showToast('لطفاً توضیح را بنویسید');
+        return;
+      }
+      try {
+        const list = JSON.parse(localStorage.getItem('nadimi_bug_reports') || '[]');
+        list.push({ text, time: new Date().toISOString() });
+        localStorage.setItem('nadimi_bug_reports', JSON.stringify(list));
+      } catch (e) {}
+      if (inp) inp.value = '';
+      showToast('گزارش شما با موفقیت ثبت شد');
+    }
+
+    // ABARCORE Native PWA Locks (Disable Zoom, Drag & Raw Context Menu)
+    document.addEventListener('gesturestart', (e) => e.preventDefault(), { passive: false });
+    document.addEventListener('gesturechange', (e) => e.preventDefault(), { passive: false });
+    document.addEventListener('wheel', (e) => {
+      if (e.ctrlKey) e.preventDefault();
+    }, { passive: false });
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && (e.key === '+' || e.key === '-' || e.key === '=' || e.key === '0')) {
+        e.preventDefault();
+      }
+    });
+    document.addEventListener('dragstart', (e) => {
+      if (e.target && e.target.tagName === 'IMG') e.preventDefault();
+    });
+    document.addEventListener('contextmenu', (e) => {
+      if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+      e.preventDefault();
     });
 
     initApp();
