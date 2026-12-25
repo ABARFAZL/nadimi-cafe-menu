@@ -1956,6 +1956,466 @@
     transform: scale(0.88) !important;
   }
 
+  /* ================= ABARCORE V3: ICONIC HEADER, 4-TAB NAV, PROFILE, SETTINGS & ABARAUTH ================= */
+  .header-icon-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 12px;
+    border: 1px solid var(--lg-border-color);
+    background: var(--lg-bg-thin);
+    color: var(--text-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    text-decoration: none;
+    box-shadow: var(--lg-specular-rim);
+    transition: transform 0.16s var(--lg-spring), background 0.2s, border-color 0.2s;
+  }
+  .header-icon-btn:active { transform: scale(0.92); }
+  .header-icon-btn.accent-blue {
+    background: rgba(37, 99, 235, 0.24);
+    border-color: rgba(56, 189, 248, 0.45);
+    color: #93c5fd;
+  }
+  .header-icon-btn.sent-ok {
+    background: rgba(16, 185, 129, 0.24) !important;
+    border-color: rgba(16, 185, 129, 0.6) !important;
+    color: #6ee7b7 !important;
+  }
+
+  /* 4-Tab Balanced Floating Capsule */
+  .bottom-nav {
+    min-width: 248px !important;
+    max-width: 296px !important;
+    height: 52px !important;
+    padding: 0 12px !important;
+    gap: 8px !important;
+  }
+  .nav-pill-indicator {
+    top: 7px !important;
+    height: 38px !important;
+  }
+
+  /* Panel Light Mode (High-Contrast Liquid Glass) */
+  body.panel-light {
+    --app-bg: #eef2f7;
+    --card-bg: rgba(255, 255, 255, 0.72);
+    --card-border: rgba(15, 23, 42, 0.12);
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --accent: #0284c7;
+    --accent-glow: rgba(2, 132, 199, 0.16);
+    --nav-bg: rgba(255, 255, 255, 0.86);
+    --lg-bg-thin: rgba(255, 255, 255, 0.55);
+    --lg-bg-regular: rgba(255, 255, 255, 0.76);
+    --lg-bg-thick: rgba(255, 255, 255, 0.90);
+    --lg-bg-recessed: rgba(15, 23, 42, 0.07);
+    --lg-bg-inner-item: rgba(15, 23, 42, 0.045);
+    --lg-border-color: rgba(15, 23, 42, 0.14);
+    --lg-border-subtle: rgba(15, 23, 42, 0.09);
+    --lg-specular-rim: inset 0 1px 1px rgba(255, 255, 255, 0.95), inset 0 -1px 1px rgba(15, 23, 42, 0.06);
+  }
+  body.panel-light .app-header {
+    background: rgba(255, 255, 255, 0.88) !important;
+    border-bottom: 1px solid rgba(15, 23, 42, 0.1) !important;
+  }
+  body.panel-light .brand-logo { filter: none !important; }
+  body.panel-light .brand-title,
+  body.panel-light .card-item-title,
+  body.panel-light .liquid-num-input,
+  body.panel-light .lg-recessed-input,
+  body.panel-light .text-input,
+  body.panel-light .open-menu-shortcut-btn,
+  body.panel-light .smart-save-btn {
+    color: #0f172a !important;
+  }
+  body.panel-light .liquid-btn-step {
+    color: #0f172a !important;
+    background: rgba(255, 255, 255, 0.85) !important;
+  }
+  body.panel-light .cat-btn.active,
+  body.panel-light .font-preset-btn.active {
+    background: #0284c7 !important;
+    color: #ffffff !important;
+    border-color: #0284c7 !important;
+  }
+  body.panel-light .mode-btn.active {
+    background: #0f172a !important;
+    color: #ffffff !important;
+  }
+  body.panel-light .bottom-nav {
+    background: rgba(255, 255, 255, 0.86) !important;
+    border-color: rgba(15, 23, 42, 0.14) !important;
+    box-shadow: var(--lg-specular-rim), 0 14px 36px rgba(15, 23, 42, 0.16) !important;
+  }
+  body.panel-light .undo-toast {
+    color: #0f172a;
+  }
+  body.panel-light .action-btn {
+    color: #ffffff !important;
+    background: linear-gradient(135deg, #0284c7, #0ea5e9) !important;
+  }
+  body.panel-light .lg-sheet,
+  body.panel-light .lg-sheet div[style*="color:#f8fafc"] {
+    color: #0f172a !important;
+  }
+  body.panel-light .lg-sheet button[onclick="closeAddItemSheet()"] {
+    color: #334155 !important;
+  }
+  body.panel-light .brand-sub,
+  body.panel-light .toolbar-hint,
+  body.panel-light .kpi-label,
+  body.panel-light .form-label {
+    color: #475569 !important;
+  }
+  body.panel-light .hold-del-btn {
+    color: #dc2626;
+    background: rgba(239, 68, 68, 0.1);
+    border-color: rgba(239, 68, 68, 0.3);
+  }
+  body.panel-light .header-icon-btn.accent-blue {
+    background: rgba(2, 132, 199, 0.14);
+    border-color: rgba(2, 132, 199, 0.35);
+    color: #0369a1;
+  }
+  body.panel-light .sync-status-badge[data-state="synced"] {
+    color: #047857;
+  }
+  body.panel-light .settings-acc-summary {
+    color: #0f172a;
+  }
+  body.panel-light .accordion-tool-btn,
+  body.panel-light .suggest-chip,
+  body.panel-light .cat-btn,
+  body.panel-light .font-preset-btn,
+  body.panel-light .font-step-btn,
+  body.panel-light .theme-card-text,
+  body.panel-light .font-chip,
+  body.panel-light .settings-acc-title-wrap,
+  body.panel-light .price-line-title,
+  body.panel-light .kpi-value {
+    color: #0f172a;
+  }
+
+  /* Tab 4: Profile Header & Gear Button (Top-Left per ABARCORE) */
+  .profile-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .profile-gear-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid var(--lg-border-color);
+    background: var(--lg-bg-regular);
+    color: var(--text-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: var(--lg-specular-rim), 0 6px 16px rgba(0, 0, 0, 0.22);
+    transition: transform 0.2s var(--lg-spring);
+  }
+  .profile-gear-btn:active { transform: scale(0.9) rotate(45deg); }
+
+  .profile-hero-card {
+    background: var(--lg-bg-regular);
+    border: 1px solid var(--lg-border-color);
+    border-radius: 24px;
+    padding: 22px 16px;
+    box-shadow: var(--lg-specular-rim), 0 10px 28px rgba(0, 0, 0, 0.25);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .profile-avatar-btn {
+    width: 92px;
+    height: 92px;
+    border-radius: 50%;
+    padding: 3px;
+    border: 2px solid rgba(56, 189, 248, 0.55);
+    background: var(--lg-bg-thin);
+    box-shadow: var(--lg-specular-rim), 0 10px 26px rgba(0, 0, 0, 0.35);
+    cursor: pointer;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    transition: transform 0.2s var(--lg-spring);
+  }
+  .profile-avatar-btn:active { transform: scale(0.94); }
+  .profile-avatar-img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    display: none;
+  }
+  .profile-avatar-fallback {
+    font-size: 32px;
+    font-weight: 900;
+    color: #38bdf8;
+  }
+  .profile-name {
+    font-size: 16px;
+    font-weight: 900;
+    color: var(--text-primary);
+  }
+  .profile-meta-line {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-secondary);
+    direction: ltr;
+  }
+  .profile-action-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 16px;
+    text-decoration: none;
+    background: var(--lg-bg-regular);
+    border: 1px solid var(--lg-border-color);
+    box-shadow: var(--lg-specular-rim);
+    color: var(--text-primary);
+    font-size: 12.5px;
+    font-weight: 800;
+    margin-bottom: 10px;
+  }
+
+  /* Settings Dedicated Glass Modal (Opened from Top-Left Gear in Profile) */
+  .lg-fullscreen-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 4500;
+    display: none;
+    justify-content: center;
+    background: rgba(7, 10, 18, 0.72);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+  }
+  .lg-fullscreen-modal.open {
+    display: flex;
+  }
+  .lg-modal-panel {
+    width: 100%;
+    max-width: 430px;
+    height: 100%;
+    background: var(--app-bg);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    animation: fadeIn 0.22s ease;
+  }
+  .lg-modal-header {
+    padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--lg-border-subtle);
+    background: var(--lg-bg-thick);
+  }
+  .lg-circle-back-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--lg-border-color);
+    background: var(--lg-bg-thin);
+    color: var(--text-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: var(--lg-specular-rim);
+  }
+  .lg-circle-back-btn:active { transform: scale(0.92); }
+  .lg-modal-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 14px 16px calc(32px + env(safe-area-inset-bottom, 0px)) 16px;
+  }
+
+  /* ABARAUTH Fullscreen Login & Welcome Overlays */
+  .abarauth-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 5000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: calc(20px + env(safe-area-inset-top, 0px)) 18px calc(24px + env(safe-area-inset-bottom, 0px)) 18px;
+    background: radial-gradient(circle at 50% 15%, #172554 0%, #090d16 58%, #04060b 100%);
+  }
+  .abarauth-overlay.open {
+    display: flex;
+  }
+  .abarauth-card {
+    width: 100%;
+    max-width: 380px;
+    background: rgba(20, 25, 38, 0.82);
+    backdrop-filter: var(--lg-blur-thick);
+    -webkit-backdrop-filter: var(--lg-blur-thick);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 28px;
+    box-shadow: var(--lg-specular-rim), 0 24px 64px rgba(0, 0, 0, 0.65);
+    padding: 26px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    color: #f8fafc;
+  }
+  .abarauth-brand {
+    font-size: 22px;
+    font-weight: 900;
+    color: #ffffff;
+    margin-top: 8px;
+  }
+  .abarauth-sub {
+    font-size: 12px;
+    color: #94a3b8;
+    margin-top: 4px;
+    margin-bottom: 18px;
+  }
+  .abarauth-phone-input {
+    width: 100%;
+    text-align: center;
+    direction: ltr;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 1px !important;
+    padding: 13px 14px;
+    border-radius: 16px;
+    background: rgba(0, 0, 0, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.45);
+    color: #ffffff;
+    outline: none;
+    font-family: inherit;
+  }
+  .abarauth-phone-input:focus {
+    border-color: rgba(56, 189, 248, 0.7);
+  }
+  .abarauth-otp-trigger-wrap {
+    width: 100%;
+    overflow: hidden;
+    max-height: 0;
+    opacity: 0;
+    transform: translateY(-6px);
+    transition: max-height 0.34s var(--lg-spring), opacity 0.25s ease, transform 0.28s var(--lg-spring), margin 0.25s ease;
+    margin-top: 0;
+  }
+  .abarauth-otp-trigger-wrap.visible {
+    max-height: 78px;
+    opacity: 1;
+    transform: translateY(0);
+    margin-top: 10px;
+    padding: 2px 0 6px 0;
+  }
+  .abarauth-gold-btn {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 16px;
+    border: 1px solid rgba(251, 191, 36, 0.55);
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.92), rgba(217, 119, 6, 0.92));
+    color: #0f172a;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.5), 0 10px 24px rgba(245, 158, 11, 0.28);
+  }
+  .abarauth-tg-btn {
+    width: 100%;
+    margin-top: 12px;
+    padding: 13px 16px;
+    border-radius: 16px;
+    border: 1px solid rgba(56, 189, 248, 0.55);
+    background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 900;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.4), 0 12px 28px rgba(14, 165, 233, 0.35);
+  }
+  .abarauth-otp-box {
+    width: 100%;
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .abarauth-otp-box.open { display: flex; }
+  .abarauth-msg {
+    width: 100%;
+    font-size: 11.5px;
+    font-weight: 700;
+    line-height: 1.6;
+    margin-top: 10px;
+    min-height: 18px;
+    color: #fbbf24;
+  }
+  .abarauth-vpn-box {
+    display: none;
+    width: 100%;
+    margin-top: 12px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: rgba(245, 158, 11, 0.14);
+    border: 1px solid rgba(245, 158, 11, 0.4);
+    color: #fde68a;
+    font-size: 11.5px;
+    font-weight: 700;
+    gap: 8px;
+    flex-direction: column;
+    align-items: center;
+  }
+  .abarauth-vpn-box.open { display: flex; }
+  .welcome-avatar-circle {
+    width: 124px;
+    height: 124px;
+    border-radius: 50%;
+    border: 3px solid rgba(56, 189, 248, 0.65);
+    background: rgba(56, 189, 248, 0.14);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    margin-bottom: 14px;
+  }
+  .avatar-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 5500;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(5, 8, 16, 0.86);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    padding: 24px;
+  }
+  .avatar-lightbox.open { display: flex; }
+  .avatar-lightbox img {
+    width: min(280px, 78vw);
+    height: min(280px, 78vw);
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid rgba(255, 255, 255, 0.35);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.7);
+  }
+
 </style>
 </head>
 <body class="theme-classic_grey">
@@ -1965,13 +2425,13 @@
     حالت آفلاین: تغییرات در صف ذخیره شده و پس از اتصال خودکار ارسال می‌شوند.
   </div>
 
-  <!-- Header -->
+  <!-- Header (Ultra-Clean Single-Row Iconic Header — Zero Header Toasts per ABARCORE) -->
   <header class="app-header">
     <div class="brand-group">
       <img src="/nadimi_logo_mini.png" alt="Logo" class="brand-logo" width="27" height="28">
       <div>
         <div class="brand-title">ABARAPP</div>
-        <div class="brand-sub">مدیریت منوی ندیمی</div>
+        <div class="brand-sub" data-i18n="headerSub">مدیریت منوی ندیمی</div>
       </div>
     </div>
 
@@ -1983,14 +2443,12 @@
       <button class="header-search-btn lg-pressable" id="headerSearchBtn" onclick="toggleHeaderSearch()" title="جستجو">
         <svg class="lg-icon" id="headerSearchIcon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
       </button>
-      <button class="header-tv-fs-btn lg-pressable" onclick="remoteToggleTvFullscreen()" title="تمام‌صفحه تلویزیون">
-        <svg class="lg-icon" style="width:14px;height:14px;" viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
-        <span>تمام‌صفحه</span>
+      <button class="header-icon-btn accent-blue lg-pressable" id="btnHeaderTvFs" onclick="remoteToggleTvFullscreen()" title="تمام‌صفحه تلویزیون">
+        <svg class="lg-icon" style="width:16px;height:16px;" viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
       </button>
       <div class="install-actions" id="installActions">
-        <a href="/abarapp.mobileconfig" class="ios-profile-btn lg-pressable" title="نصب در آیفون">
-          <svg class="lg-icon" style="width:13px;height:13px;" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          <span>نصب</span>
+        <a href="/abarapp.mobileconfig" class="header-icon-btn lg-pressable" title="نصب در آیفون">
+          <svg class="lg-icon" style="width:16px;height:16px;" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
         </a>
       </div>
     </div>
@@ -2001,18 +2459,18 @@
     <input type="text" id="searchInput" class="lg-recessed-input" placeholder="جستجوی سریع نوشیدنی..." oninput="renderItems()">
   </div>
 
-  <!-- Direct Shortcut to Nadimi TV Menu -->
+  <!-- Direct Shortcut to Nadimi TV Menu & Smart Morphing Save -->
   <div class="menu-shortcut-bar" style="display:flex; gap:8px; align-items:center;">
     <a href="/" target="_blank" rel="noopener" class="open-menu-shortcut-btn lg-pressable" style="flex:1;" title="باز کردن صفحه منوی کافه ندیمی">
       <span class="open-menu-shortcut-left">
         <svg class="lg-icon" style="width:16px;height:16px;color:#34d399;" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-        <span>ورود به صفحه منوی ندیمی</span>
+        <span data-i18n="openMenuBtn">ورود به صفحه منوی ندیمی</span>
       </span>
-      <span class="open-menu-shortcut-tag">باز کردن</span>
+      <span class="open-menu-shortcut-tag" data-i18n="openMenuTag">باز کردن</span>
     </a>
     <button class="smart-save-btn lg-pressable" id="smartSaveBtn" data-state="idle" onclick="triggerSmartSave()" title="ذخیره دستی فوری">
       <svg class="lg-icon" style="width:14px;height:14px;" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
-      <span id="smartSaveText">ذخیره</span>
+      <span id="smartSaveText" data-i18n="saveBtn">ذخیره</span>
     </button>
   </div>
 
@@ -2108,8 +2566,8 @@
     </div>
   </div>
 
-  <!-- ================= TAB 3: APPEARANCE & SETTINGS (ACCORDION CARDS) ================= -->
-  <div class="tab-content" id="tabSettings">
+  <!-- ================= TAB 3: TV DISPLAY, THEMES & TYPOGRAPHY ================= -->
+  <div class="tab-content" id="tabTvDisplay">
 
     <!-- ACCORDION 1: TV DISPLAY LAYOUT & 2-PAGE ROTATE -->
     <div class="settings-acc-card" id="accTvLayout">
@@ -2268,15 +2726,6 @@
           <div class="font-chip" data-font="Shabnam" style="font-family:'Shabnam';" onclick="setFontChoice('Shabnam', this)">شبنم</div>
           <div class="font-chip" data-font="Lalezar" style="font-family:'Lalezar';" onclick="setFontChoice('Lalezar', this)">لاله‌زار</div>
         </div>
-
-        <div style="margin-top: 14px; padding-top: 10px; border-top: 1px dashed rgba(255,255,255,0.12); display: flex; justify-content: space-between; align-items: center;">
-          <span style="font-size: 11px; color: var(--text-secondary); font-weight: 700;">اندازه متن‌های همین پنل موبایل:</span>
-          <div style="display: flex; gap: 4px;" id="adminFontSizeGroup">
-            <button class="cat-btn" data-admin-size="small" onclick="setAdminFontSize('small')">فشرده</button>
-            <button class="cat-btn active" data-admin-size="normal" onclick="setAdminFontSize('normal')">عادی</button>
-            <button class="cat-btn" data-admin-size="large" onclick="setAdminFontSize('large')">درشت</button>
-          </div>
-        </div>
       </div>
     </div>
 
@@ -2343,61 +2792,185 @@
       </div>
     </div>
 
-    <!-- ACCORDION 7: BUG REPORT (ABARCORE Standard - Offline Queue Safe + History) -->
-    <div class="settings-acc-card" id="accBugReport">
-      <div class="settings-acc-header" onclick="toggleSettingsAccordion('accBugReport')">
-        <div class="settings-acc-title-wrap">
-          <svg class="lg-icon" style="color:#ef4444;" viewBox="0 0 24 24"><path d="M8 2l1.88 1.88"/><path d="M14.12 3.88L16 2"/><path d="M9 7.13v-1a3.003 3.003 0 1 1 6 0v1"/><path d="M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6"/><path d="M12 20v-9"/><path d="M6.53 9C4.6 8.8 3 7.1 3 5"/><path d="M6 13H2"/><path d="M3 21c0-2.1 1.7-3.9 3.8-4"/><path d="M20.97 5c0 2.1-1.6 3.8-3.5 4"/><path d="M22 13h-4"/><path d="M17.2 17c2.1.1 3.8 1.9 3.8 4"/></svg>
-          <span>گزارش باگ</span>
-        </div>
-        <div class="settings-acc-meta">
-          <span class="settings-acc-summary" id="bugReportCountBadge">ارسال</span>
-          <span class="settings-acc-chevron">▾</span>
-        </div>
-      </div>
-      <div class="settings-acc-body">
-        <textarea id="bugReportInput" class="lg-recessed-input" rows="3" placeholder="توضیح کوتاه مشکل یا پیشنهاد..." style="resize:none; margin-bottom:10px;"></textarea>
-        <button class="action-btn lg-pressable" onclick="submitBugReport()">ثبت گزارش</button>
-        <div id="bugReportsHistory" style="display:flex; flex-direction:column; gap:6px; margin-top:10px;"></div>
-      </div>
-    </div>
-
-    <!-- ACCORDION 8: ABOUT & VERSION (ABARCORE Standard) -->
-    <div class="settings-acc-card" id="accAbout">
-      <div class="settings-acc-header" onclick="toggleSettingsAccordion('accAbout')">
-        <div class="settings-acc-title-wrap">
-          <svg class="lg-icon" style="color:#38bdf8;" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-          <span>درباره برنامه</span>
-        </div>
-        <div class="settings-acc-meta">
-          <span class="settings-acc-summary">نسخه ۲.۵</span>
-          <span class="settings-acc-chevron">▾</span>
-        </div>
-      </div>
-      <div class="settings-acc-body">
-        <div style="display:flex; align-items:center; justify-content:space-between; font-size:12px; color:var(--text-secondary);">
-          <span>پنل مدیریت منوی دیجیتال کافه ندیمی</span>
-          <strong style="color:var(--text-primary);">ABARAPP</strong>
-        </div>
-      </div>
-    </div>
-
   </div>
 
-  <!-- Bottom Navigation Dock Container (Liquid Glass Capsule with 0ms Sliding Pill) -->
+  <!-- ================= TAB 4: PROFILE & ABARAUTH ACCOUNT (Top-Left Gear Settings per ABARCORE) ================= -->
+  <div class="tab-content" id="tabProfile">
+    <div class="profile-topbar">
+      <div style="font-size:14px; font-weight:900; color:var(--text-primary);" data-i18n="profileTitle">حساب کاربری</div>
+      <button class="profile-gear-btn lg-pressable" id="btnOpenPanelSettings" onclick="openPanelSettings()" title="تنظیمات پنل">
+        <svg class="lg-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </button>
+    </div>
+
+    <div class="profile-hero-card">
+      <button class="profile-avatar-btn" id="profileAvatarBtn" onclick="openAvatarLightbox()" title="بزرگ‌نمایی تصویر پروفایل">
+        <img id="profileAvatarImg" class="profile-avatar-img" alt="پروفایل" draggable="false">
+        <span id="profileAvatarFallback" class="profile-avatar-fallback">ن</span>
+      </button>
+      <div class="profile-name" id="profileFullName">مدیر کافه ندیمی</div>
+      <div class="profile-meta-line" id="profileUsernameLine">@AbarAuthCoreBot</div>
+      <div class="profile-meta-line" id="profilePhoneLine" style="display:none;"></div>
+    </div>
+
+    <a href="https://t.me/AbarAuthCoreBot?start=profile" target="_blank" rel="noopener" class="profile-action-link lg-pressable">
+      <span style="display:flex; align-items:center; gap:9px;">
+        <svg class="lg-icon" style="color:#38bdf8;" viewBox="0 0 24 24"><path d="M22 2L11 13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        <span data-i18n="manageAccountBot">مدیریت حساب در ربات ABARAUTH</span>
+      </span>
+      <svg class="lg-icon" style="width:15px;height:15px;color:var(--text-secondary);" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+    </a>
+
+    <div id="profileLogoutWrap" style="display:none; margin-top:6px;">
+      <button class="hold-del-btn" style="width:100%; justify-content:center; padding:11px 14px; border-radius:16px; font-size:12.5px;"
+        onpointerdown="startHoldDelete(event, this, () => logoutAbarAuth())"
+        onpointerup="cancelHoldDelete(this)"
+        onpointerleave="cancelHoldDelete(this)"
+        onpointercancel="cancelHoldDelete(this)">
+        <span class="hold-del-fill"></span>
+        <span style="position:relative;z-index:1;" data-i18n="holdLogout">نگه دارید برای خروج از حساب</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Bottom Navigation Dock Container (4-Tab Liquid Glass Capsule with 0ms Sliding Pill) -->
   <div class="bottom-nav-dock">
     <nav class="bottom-nav" id="bottomNav">
       <div class="nav-pill-indicator" id="navPillIndicator"></div>
-      <button class="nav-item active" onclick="switchTab('tabPricing', this)" title="قیمت‌ها و منو">
+      <button class="nav-item active" onclick="switchTab('tabPricing', this)" title="منو و قیمت‌ها">
         <svg class="lg-icon" viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
       </button>
       <button class="nav-item" onclick="switchTab('tabCategories', this)" title="دسته‌بندی‌ها">
         <svg class="lg-icon" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
       </button>
-      <button class="nav-item" onclick="switchTab('tabSettings', this)" title="ظاهر و تنظیمات">
-        <svg class="lg-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <button class="nav-item" onclick="switchTab('tabTvDisplay', this)" title="نمایشگر تلویزیون">
+        <svg class="lg-icon" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+      </button>
+      <button class="nav-item" onclick="switchTab('tabProfile', this)" title="پروفایل و تنظیمات">
+        <svg class="lg-icon" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
       </button>
     </nav>
+  </div>
+
+  <!-- Dedicated Panel Settings Overlay (Opened from Top-Left Gear in Profile) -->
+  <div class="lg-fullscreen-modal" id="panelSettingsOverlay" onclick="closePanelSettings()">
+    <div class="lg-modal-panel" onclick="event.stopPropagation()">
+      <div class="lg-modal-header">
+        <div style="font-size:15px; font-weight:900; color:var(--text-primary);" data-i18n="settingsTitle">تنظیمات پنل</div>
+        <button class="lg-circle-back-btn lg-pressable" onclick="closePanelSettings()" title="بازگشت">
+          <svg class="lg-icon" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+      </div>
+      <div class="lg-modal-body">
+        <!-- 1. Panel Appearance (Dark/Light + Scale) -->
+        <div class="section-box">
+          <span class="form-label" data-i18n="panelAppearanceLabel">ظاهر پنل مدیریت</span>
+          <div class="mode-switch-group" style="margin-bottom:12px;">
+            <button class="mode-btn active" id="btnPanelDark" onclick="setPanelThemeMode('dark')">شیشه تیره</button>
+            <button class="mode-btn" id="btnPanelLight" onclick="setPanelThemeMode('light')">شیشه روشن</button>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-size:11.5px; color:var(--text-secondary); font-weight:700;" data-i18n="panelScaleLabel">مقیاس اندازه پنل:</span>
+            <div style="display:flex; gap:5px;" id="adminFontSizeGroup">
+              <button class="cat-btn" data-admin-size="small" onclick="setAdminFontSize('small')">فشرده</button>
+              <button class="cat-btn active" data-admin-size="normal" onclick="setAdminFontSize('normal')">عادی</button>
+              <button class="cat-btn" data-admin-size="large" onclick="setAdminFontSize('large')">درشت</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Language Switch (Zero Layout Flip — keeps dir="rtl") -->
+        <div class="section-box">
+          <span class="form-label" data-i18n="langLabel">زبان پنل مدیریت</span>
+          <div class="mode-switch-group">
+            <button class="mode-btn active" id="btnLangFa" onclick="setPanelLanguage('fa')">فارسی</button>
+            <button class="mode-btn" id="btnLangEn" onclick="setPanelLanguage('en')">English</button>
+          </div>
+        </div>
+
+        <!-- 3. Bug Report & History (Red Bug Icon per ABARCORE) -->
+        <div class="section-box">
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
+            <span style="display:flex; align-items:center; gap:7px; font-size:13px; font-weight:800; color:var(--text-primary);">
+              <svg class="lg-icon" style="color:#ef4444;" viewBox="0 0 24 24"><path d="M8 2l1.88 1.88"/><path d="M14.12 3.88L16 2"/><path d="M9 7.13v-1a3.003 3.003 0 1 1 6 0v1"/><path d="M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6"/><path d="M12 20v-9"/><path d="M6.53 9C4.6 8.8 3 7.1 3 5"/><path d="M6 13H2"/><path d="M3 21c0-2.1 1.7-3.9 3.8-4"/><path d="M20.97 5c0 2.1-1.6 3.8-3.5 4"/><path d="M22 13h-4"/><path d="M17.2 17c2.1.1 3.8 1.9 3.8 4"/></svg>
+              <span data-i18n="bugReportTitle">گزارش باگ</span>
+            </span>
+            <span class="settings-acc-summary" id="bugReportCountBadge">ارسال</span>
+          </div>
+          <textarea id="bugReportInput" class="lg-recessed-input" rows="3" placeholder="توضیح کوتاه مشکل یا پیشنهاد..." style="resize:none; margin-bottom:10px;"></textarea>
+          <button class="action-btn lg-pressable" onclick="submitBugReport()">ثبت گزارش</button>
+          <div id="bugReportsHistory" style="display:flex; flex-direction:column; gap:6px; margin-top:10px;"></div>
+        </div>
+
+        <!-- 4. About & Version -->
+        <div class="section-box">
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
+            <span style="display:flex; align-items:center; gap:7px; font-size:13px; font-weight:800; color:var(--text-primary);">
+              <svg class="lg-icon" style="color:#38bdf8;" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              <span data-i18n="aboutTitle">درباره برنامه</span>
+            </span>
+            <span class="settings-acc-summary">نسخه ۳.۰</span>
+          </div>
+          <div style="font-size:11.5px; color:var(--text-secondary); line-height:1.7;">
+            پنل مدیریت زنده منوی دیجیتال کافه ندیمی — یکپارچه با هسته طراحی <strong>ABARCORE</strong> و احراز هویت مرکزی <strong>ABARAUTH</strong>.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABARAUTH Fullscreen Login Overlay (Strictly Aligned with Guide 07) -->
+  <div class="abarauth-overlay" id="abarAuthOverlay">
+    <div class="abarauth-card">
+      <img src="/nadimi_logo_mini.png" alt="ABARAPP" width="46" height="48" style="filter:invert(1) brightness(1.2);">
+      <div class="abarauth-brand">ABARAPP</div>
+      <div class="abarauth-sub">ورود یکپارچه با حساب مرکزی ABARAUTH</div>
+
+      <input type="tel" inputmode="numeric" id="abarAuthPhoneInput" class="abarauth-phone-input" placeholder="09xxxxxxxxx" oninput="onAbarAuthPhoneInput(this.value)" onkeydown="if(event.key==='Enter') requestAbarAuthPhoneOtp()">
+
+      <!-- Dynamic Golden Button appears smoothly between phone input and Telegram quick login -->
+      <div class="abarauth-otp-trigger-wrap" id="abarAuthOtpTriggerWrap">
+        <button class="abarauth-gold-btn lg-pressable" id="btnAbarAuthPhoneOtp" onclick="requestAbarAuthPhoneOtp()">دریافت کد تایید از تلگرام</button>
+      </div>
+
+      <!-- 6-Digit OTP Verification Box -->
+      <div class="abarauth-otp-box" id="abarAuthOtpBox">
+        <input type="tel" inputmode="numeric" maxlength="6" id="abarAuthOtpInput" class="abarauth-phone-input" placeholder="کد ۶ رقمی تلگرام" onkeydown="if(event.key==='Enter') verifyAbarAuthOtp()">
+        <button class="abarauth-gold-btn lg-pressable" id="btnAbarAuthVerifyOtp" onclick="verifyAbarAuthOtp()">تایید کد ورود</button>
+      </div>
+
+      <!-- Always-visible Blue Quick Telegram Login Button (Zero Intermediate Modal) -->
+      <button class="abarauth-tg-btn lg-pressable" id="btnAbarAuthQuickTg" onclick="startAbarAuthQuickTelegram()">
+        <svg class="lg-icon" style="width:18px;height:18px;" viewBox="0 0 24 24"><path d="M22 2L11 13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        <span id="btnAbarAuthQuickTgText">ورود سریع با تلگرام</span>
+      </button>
+
+      <div class="abarauth-msg" id="abarAuthStatusMsg"></div>
+
+      <!-- Smart VPN Detection Hint (after 4.5s if user did not leave page) -->
+      <div class="abarauth-vpn-box" id="abarAuthVpnBox">
+        <span>در صورت باز نشدن تلگرام، فیلترشکن (VPN) گوشی را روشن کنید و دوباره تلاش کنید.</span>
+        <button class="smart-save-btn lg-pressable" onclick="startAbarAuthQuickTelegram()">تلاش مجدد</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABARAUTH Welcome Overlay (124x124 Avatar + Full Name + @username + Continue) -->
+  <div class="abarauth-overlay" id="abarWelcomeOverlay">
+    <div class="abarauth-card">
+      <div class="welcome-avatar-circle">
+        <img id="welcomeAvatarImg" alt="پروفایل" style="width:100%;height:100%;object-fit:cover;display:none;" draggable="false">
+        <span id="welcomeAvatarFallback" style="font-size:44px;font-weight:900;color:#38bdf8;">ن</span>
+      </div>
+      <div id="welcomeFullName" style="font-size:20px;font-weight:900;color:#ffffff;">خوش آمدید</div>
+      <div id="welcomeUsername" style="font-size:13px;font-weight:700;color:#94a3b8;direction:ltr;margin-top:4px;margin-bottom:20px;"></div>
+      <button class="abarauth-tg-btn lg-pressable" style="margin-top:0;" onclick="dismissAbarWelcome()">ادامه</button>
+    </div>
+  </div>
+
+  <!-- Avatar Lightbox (1-Tap Fullscreen Zoom) -->
+  <div class="avatar-lightbox" id="avatarLightbox" onclick="closeAvatarLightbox()">
+    <img id="avatarLightboxImg" alt="تصویر پروفایل" draggable="false">
   </div>
 
   <!-- Glass Bottom Sheet: Add Custom Item -->
@@ -2741,6 +3314,25 @@
       });
     }
 
+    const CATEGORY_LABELS = {
+      espresso: 'اسپرسو',
+      hot: 'نوشیدنی گرم',
+      cold: 'نوشیدنی سرد',
+      matcha: 'ماچا',
+      tea: 'چای و دمنوش'
+    };
+
+    function toFarsiDigits(input) {
+      const fa = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+      return String(input).replace(/\d/g, d => fa[Number(d)]);
+    }
+
+    function getCategoryDisplayName(catKey) {
+      if (CATEGORY_LABELS[catKey]) return CATEGORY_LABELS[catKey];
+      const custom = (appState.customCategories || []).find(c => c.id === catKey);
+      return custom ? custom.title : catKey;
+    }
+
     // Render Pricing Items (Accordion Dropdowns)
     function renderItems() {
       const container = document.getElementById('itemsList');
@@ -2786,7 +3378,7 @@
                        oninput="onDirectPriceInput('${p.key}', this.value)" 
                        onchange="onDirectPriceInput('${p.key}', this.value)" 
                        onwheel="onWheelPrice(event, '${p.key}')" 
-                       title="برای ویرایش تایپ کنید یا با اسکرول ماوس تغییر دهید">
+                       title="برای ویرایش تایپ کنید یا با اسکرول تغییر دهید">
                 <button class="liquid-btn-step" onclick="stepPrice('${p.key}', 5)" title="افزایش قیمت">+</button>
                 <span class="price-unit-tag">هزار ت</span>
               </div>
@@ -2795,7 +3387,7 @@
         });
         if (item.isCustom) {
           rows += `
-            <div style="display:flex; justify-content:flex-end; margin-top:4px; padding-top:6px; border-top:1px dashed rgba(255,255,255,0.08);">
+            <div style="display:flex; justify-content:flex-end; margin-top:4px; padding-top:6px; border-top:1px dashed var(--lg-border-subtle);">
               <button class="hold-del-btn"
                 onpointerdown="startHoldDelete(event, this, () => deleteCustomItem('${item.id}'))"
                 onpointerup="cancelHoldDelete(this)"
@@ -2808,14 +3400,15 @@
           `;
         }
 
+        const catLabel = getCategoryDisplayName(item.category);
         card.innerHTML = `
           <div class="card-header-row" onclick="toggleAccordion('${item.id}')">
             <div style="display:flex; align-items:center; gap:8px;">
               <span class="accordion-chevron" id="chev_${item.id}" style="${isOpen ? 'transform:rotate(180deg);' : ''}">▾</span>
               <span class="card-item-title">${item.title}</span>
-              <span class="card-item-cat">${item.category}</span>
+              <span class="card-item-cat">${catLabel}</span>
             </div>
-            <span class="item-variants-summary">${item.prices.length} قیمت</span>
+            <span class="item-variants-summary">${toFarsiDigits(item.prices.length)} قیمت</span>
           </div>
           <div class="price-rows-box" id="body_${item.id}" style="${isOpen ? 'display:flex;' : 'display:none;'}">
             ${rows}
@@ -2826,7 +3419,7 @@
 
       const countBadge = document.getElementById('itemsCountBadge');
       if (countBadge) {
-        countBadge.innerText = `منوی کشویی (${visibleCount} آیتم)`;
+        countBadge.innerText = `منوی کشویی (${toFarsiDigits(visibleCount)} آیتم)`;
       }
       updateKpiSummary(combined.length);
     }
@@ -2834,7 +3427,7 @@
     function updateKpiSummary(totalCount) {
       const kpiItems = document.getElementById('kpiTotalItems');
       if (kpiItems && totalCount !== undefined) {
-        kpiItems.textContent = String(totalCount);
+        kpiItems.textContent = toFarsiDigits(totalCount);
       }
       const kpiLayout = document.getElementById('kpiLayoutMode');
       if (kpiLayout) {
@@ -2870,8 +3463,8 @@
 
     function setFilterCat(cat, btn) {
       activeFilterCat = cat;
-      document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
+      document.querySelectorAll('.cat-scroll .cat-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
       renderItems();
     }
 
@@ -2907,7 +3500,7 @@
         c.classList.toggle('active', c.getAttribute('data-t') === theme);
       });
       updateThemeAndModeSummary();
-      showToast('🎨 تم منو به «' + (THEME_LABELS[theme] || theme) + '» تغییر یافت');
+      showToast('تم منو به «' + (THEME_LABELS[theme] || theme) + '» تغییر یافت');
       // Send ONLY theme update - Instant & No Loop!
       sendPartialUpdate({ theme: theme }, 0);
     }
@@ -2943,20 +3536,21 @@
       appState.customCategories.push({ id, title, color: selectedColor, active: true });
       document.getElementById('newCatTitle').value = '';
       renderCategoriesList();
-      showToast('✓ دسته‌بندی «' + title + '» اضافه شد');
+      showToast('دسته‌بندی «' + title + '» اضافه شد');
       sendPartialUpdate({ customCategories: appState.customCategories }, 0);
     }
 
     function renderCategoriesList() {
       const list = document.getElementById('categoriesList');
+      if (!list) return;
       list.innerHTML = '';
       (appState.customCategories || []).forEach(cat => {
         const row = document.createElement('div');
-        row.style.cssText = 'display:flex; justify-content:space-between; align-items:center; background:rgba(0,0,0,0.2); padding:6px 10px; border-radius:8px;';
+        row.style.cssText = 'display:flex; justify-content:space-between; align-items:center; background:var(--lg-bg-inner-item); border:1px solid var(--lg-border-subtle); padding:8px 10px; border-radius:12px;';
         row.innerHTML = `
           <div style="display:flex; align-items:center; gap:8px;">
             <span style="width:12px; height:12px; border-radius:50%; background:${cat.color};"></span>
-            <span style="font-size:12px; font-weight:800;">${cat.title}</span>
+            <span style="font-size:12px; font-weight:800; color:var(--text-primary);">${cat.title}</span>
           </div>
           <button class="hold-del-btn"
             onpointerdown="startHoldDelete(event, this, () => deleteCat('${cat.id}'))"
@@ -3001,7 +3595,7 @@
       const v = parseInt(val, 10);
       appState.itemNameScale = v;
       const badge = document.getElementById('itemNameScaleBadge');
-      if (badge) badge.innerText = `${v}٪`;
+      if (badge) badge.innerText = `${toFarsiDigits(v)}٪`;
       sendPartialUpdate({ itemNameScale: v }, 30);
     }
 
@@ -3009,7 +3603,7 @@
       const v = parseInt(val, 10);
       appState.priceNumScale = v;
       const badge = document.getElementById('priceNumScaleBadge');
-      if (badge) badge.innerText = `${v}٪`;
+      if (badge) badge.innerText = `${toFarsiDigits(v)}٪`;
       sendPartialUpdate({ priceNumScale: v }, 30);
     }
 
@@ -3017,7 +3611,7 @@
       const v = parseInt(val, 10);
       appState.catTitleScale = v;
       const badge = document.getElementById('catTitleScaleBadge');
-      if (badge) badge.innerText = `${v}٪`;
+      if (badge) badge.innerText = `${toFarsiDigits(v)}٪`;
       sendPartialUpdate({ catTitleScale: v }, 30);
     }
 
@@ -3042,7 +3636,8 @@
         optionsBox.style.display = isTwoPage ? 'flex' : 'none';
       }
 
-      showToast(isTwoPage ? '🔄 حالت چرخشی ۲ صفحه‌ای روی تلویزیون فعال شد' : '🖥️ حالت تک‌صفحه‌ای فعال شد');
+      updateKpiSummary();
+      showToast(isTwoPage ? 'حالت چرخشی ۲ صفحه‌ای روی تلویزیون فعال شد' : 'حالت تک‌صفحه‌ای فعال شد');
       sendPartialUpdate({ displayLayout: layout }, 0);
     }
 
@@ -3050,7 +3645,7 @@
       const v = Math.max(3, Math.min(120, parseInt(val, 10) || 12));
       appState.pageRotateSeconds = v;
       const badge = document.getElementById('pageRotateSecsBadge');
-      if (badge) badge.innerText = `${v} ثانیه`;
+      if (badge) badge.innerText = `${toFarsiDigits(v)} ثانیه`;
 
       sendPartialUpdate({ pageRotateSeconds: v }, 30);
     }
@@ -3444,13 +4039,21 @@
       }
     }
 
-    // Remote Fullscreen Toggle for TV Screen
+    // Remote Fullscreen Toggle for TV Screen (Zero Header Toast per ABARCORE — subtle button pulse)
+    let tvFsPulseTimer = null;
     async function remoteToggleTvFullscreen() {
-      if (navigator.vibrate) navigator.vibrate([30, 40]);
-      showToast('📡 ارسال فرمان تمام‌صفحه به تلویزیون...');
+      if (navigator.vibrate) navigator.vibrate([25, 35]);
       const fsId = Date.now();
       sendPartialUpdate({ fullscreenToggleId: fsId }, 0);
-      showToast('⛶ فرمان تمام‌صفحه با موفقیت به تلویزیون ارسال شد');
+      const btn = document.getElementById('btnHeaderTvFs');
+      if (btn) {
+        btn.classList.add('sent-ok');
+        if (tvFsPulseTimer) clearTimeout(tvFsPulseTimer);
+        tvFsPulseTimer = setTimeout(() => {
+          btn.classList.remove('sent-ok');
+          tvFsPulseTimer = null;
+        }, 1200);
+      }
     }
 
     function showToast(msg) {
@@ -3492,21 +4095,21 @@
         const rangeEl = document.getElementById('itemNameScaleRange');
         if (rangeEl) rangeEl.value = d.itemNameScale;
         const badge = document.getElementById('itemNameScaleBadge');
-        if (badge) badge.innerText = `${d.itemNameScale}٪`;
+        if (badge) badge.innerText = `${toFarsiDigits(d.itemNameScale)}٪`;
       }
       if (d.priceNumScale) {
         appState.priceNumScale = d.priceNumScale;
         const rangeEl = document.getElementById('priceNumScaleRange');
         if (rangeEl) rangeEl.value = d.priceNumScale;
         const badge = document.getElementById('priceNumScaleBadge');
-        if (badge) badge.innerText = `${d.priceNumScale}٪`;
+        if (badge) badge.innerText = `${toFarsiDigits(d.priceNumScale)}٪`;
       }
       if (d.catTitleScale) {
         appState.catTitleScale = d.catTitleScale;
         const rangeEl = document.getElementById('catTitleScaleRange');
         if (rangeEl) rangeEl.value = d.catTitleScale;
         const badge = document.getElementById('catTitleScaleBadge');
-        if (badge) badge.innerText = `${d.catTitleScale}٪`;
+        if (badge) badge.innerText = `${toFarsiDigits(d.catTitleScale)}٪`;
       }
       if (d.displayLayout) {
         appState.displayLayout = d.displayLayout;
@@ -3522,13 +4125,14 @@
         }
         const optBox = document.getElementById('twoPageOptionsBox');
         if (optBox) optBox.style.display = isTwo ? 'flex' : 'none';
+        updateKpiSummary();
       }
       if (d.pageRotateSeconds) {
         appState.pageRotateSeconds = d.pageRotateSeconds;
         const rangeEl = document.getElementById('pageRotateSecsRange');
         if (rangeEl) rangeEl.value = d.pageRotateSeconds;
         const badge = document.getElementById('pageRotateSecsBadge');
-        if (badge) badge.innerText = `${d.pageRotateSeconds} ثانیه`;
+        if (badge) badge.innerText = `${toFarsiDigits(d.pageRotateSeconds)} ثانیه`;
         document.querySelectorAll('#twoPageOptionsBox .font-preset-btn').forEach(b => {
           b.classList.toggle('active', b.getAttribute('data-sec') === String(d.pageRotateSeconds));
         });
@@ -3621,20 +4225,534 @@
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible') {
         syncAdminFromServerSilent();
+        if (abarAuthLoginToken) {
+          checkAbarAuthStatusOnce();
+        } else {
+          refreshAbarProfileFromCloud(false);
+        }
+      } else {
+        if (abarAuthVpnTimer) {
+          clearTimeout(abarAuthVpnTimer);
+          abarAuthVpnTimer = null;
+        }
       }
     });
+    window.addEventListener('focus', () => {
+      if (abarAuthLoginToken) checkAbarAuthStatusOnce();
+    });
+
+    // ================= PANEL SETTINGS, APPEARANCE, LANGUAGE & AVATAR LIGHTBOX =================
+    const I18N_MAP = {
+      fa: {
+        headerSub: 'مدیریت منوی ندیمی',
+        openMenuBtn: 'ورود به صفحه منوی ندیمی',
+        openMenuTag: 'باز کردن',
+        saveBtn: 'ذخیره',
+        profileTitle: 'حساب کاربری',
+        manageAccountBot: 'مدیریت حساب در ربات ABARAUTH',
+        holdLogout: 'نگه دارید برای خروج از حساب',
+        settingsTitle: 'تنظیمات پنل',
+        panelAppearanceLabel: 'ظاهر پنل مدیریت',
+        panelScaleLabel: 'مقیاس اندازه پنل:',
+        langLabel: 'زبان پنل مدیریت',
+        bugReportTitle: 'گزارش باگ',
+        aboutTitle: 'درباره برنامه'
+      },
+      en: {
+        headerSub: 'Nadimi Menu Admin',
+        openMenuBtn: 'Open Nadimi Menu Screen',
+        openMenuTag: 'Open',
+        saveBtn: 'Save',
+        profileTitle: 'Account Profile',
+        manageAccountBot: 'Manage Account in ABARAUTH Bot',
+        holdLogout: 'Hold to Sign Out',
+        settingsTitle: 'Panel Settings',
+        panelAppearanceLabel: 'Admin Panel Appearance',
+        panelScaleLabel: 'Panel Scale:',
+        langLabel: 'Admin Panel Language',
+        bugReportTitle: 'Bug Report',
+        aboutTitle: 'About App'
+      }
+    };
+
+    function openPanelSettings() {
+      const ov = document.getElementById('panelSettingsOverlay');
+      if (ov) ov.classList.add('open');
+      renderBugReportsHistory();
+    }
+
+    function closePanelSettings() {
+      const ov = document.getElementById('panelSettingsOverlay');
+      if (ov) ov.classList.remove('open');
+    }
+
+    function setPanelThemeMode(mode, silent = false) {
+      const isLight = mode === 'light';
+      document.body.classList.toggle('panel-light', isLight);
+      const btnD = document.getElementById('btnPanelDark');
+      const btnL = document.getElementById('btnPanelLight');
+      if (btnD) btnD.classList.toggle('active', !isLight);
+      if (btnL) btnL.classList.toggle('active', isLight);
+      const themeMeta = document.querySelector('meta[name="theme-color"]');
+      if (themeMeta) themeMeta.setAttribute('content', isLight ? '#eef2f7' : '#0b0c10');
+      try { localStorage.setItem('nadimi_admin_panel_theme', isLight ? 'light' : 'dark'); } catch (e) {}
+      if (!silent) showToast(isLight ? 'ظاهر پنل به شیشه روشن تغییر کرد' : 'ظاهر پنل به شیشه تیره تغییر کرد');
+    }
+
+    function setPanelLanguage(lang, silent = false) {
+      const normalized = lang === 'en' ? 'en' : 'fa';
+      const dict = I18N_MAP[normalized] || I18N_MAP.fa;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (key && dict[key]) el.textContent = dict[key];
+      });
+      const btnFa = document.getElementById('btnLangFa');
+      const btnEn = document.getElementById('btnLangEn');
+      if (btnFa) btnFa.classList.toggle('active', normalized === 'fa');
+      if (btnEn) btnEn.classList.toggle('active', normalized === 'en');
+      try { localStorage.setItem('nadimi_admin_panel_lang', normalized); } catch (e) {}
+      if (!silent) showToast(normalized === 'en' ? 'Panel language set to English' : 'زبان پنل به فارسی تغییر کرد');
+    }
+
+    function openAvatarLightbox() {
+      const imgEl = document.getElementById('profileAvatarImg');
+      const lb = document.getElementById('avatarLightbox');
+      const lbImg = document.getElementById('avatarLightboxImg');
+      if (!imgEl || !lb || !lbImg || !imgEl.src || imgEl.style.display === 'none') return;
+      lbImg.src = imgEl.src;
+      lb.classList.add('open');
+    }
+
+    function closeAvatarLightbox() {
+      const lb = document.getElementById('avatarLightbox');
+      if (lb) lb.classList.remove('open');
+    }
+
+    // ================= ABARAUTH UNIFIED AUTHENTICATION ENGINE =================
+    const ABARAUTH_API = 'https://abar-auth-core-bot.vercel.app/api';
+    const ABARAUTH_APP_ID = 'abarmenu';
+    const ABARAUTH_APP_NAME = 'ABARAPP';
+    const ABARAUTH_STORAGE_KEY = 'nadimi_abarauth_session';
+
+    let abarAuthLoginToken = '';
+    let abarAuthPollTimer = null;
+    let abarAuthVpnTimer = null;
+    let abarAuthLastProfileRefresh = 0;
+
+    function normalizeAsciiDigits(str) {
+      return String(str || '')
+        .replace(/[۰-۹]/g, d => String(d.charCodeAt(0) - 1776))
+        .replace(/[٠-٩]/g, d => String(d.charCodeAt(0) - 1632));
+    }
+
+    function getAbarDeviceName() {
+      const ua = (navigator && navigator.userAgent) ? navigator.userAgent : '';
+      if (/iPhone/i.test(ua)) return 'iPhone Mobile';
+      if (/iPad/i.test(ua)) return 'iPad';
+      if (/Android/i.test(ua)) return 'Android Mobile';
+      return 'Mobile Web';
+    }
+
+    function readAbarSession() {
+      try {
+        const raw = localStorage.getItem(ABARAUTH_STORAGE_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.session_token && parsed.profile) return parsed;
+      } catch (e) {}
+      return null;
+    }
+
+    function setAbarAuthStatus(msg, tone = 'warn') {
+      const el = document.getElementById('abarAuthStatusMsg');
+      if (!el) return;
+      el.textContent = msg || '';
+      if (tone === 'error') el.style.color = '#fca5a5';
+      else if (tone === 'ok') el.style.color = '#6ee7b7';
+      else el.style.color = '#fbbf24';
+    }
+
+    function stopAbarAuthPolling() {
+      if (abarAuthPollTimer) { clearInterval(abarAuthPollTimer); abarAuthPollTimer = null; }
+      if (abarAuthVpnTimer) { clearTimeout(abarAuthVpnTimer); abarAuthVpnTimer = null; }
+    }
+
+    function resetQuickTgButton() {
+      const txt = document.getElementById('btnAbarAuthQuickTgText');
+      if (txt) txt.textContent = 'ورود سریع با تلگرام';
+    }
+
+    function onAbarAuthPhoneInput(val) {
+      const normalized = normalizeAsciiDigits(val);
+      const digits = normalized.replace(/\D/g, '');
+      const wrap = document.getElementById('abarAuthOtpTriggerWrap');
+      if (wrap) wrap.classList.toggle('visible', digits.length >= 10);
+      if (digits.length < 10) {
+        const otpBox = document.getElementById('abarAuthOtpBox');
+        if (otpBox) otpBox.classList.remove('open');
+      }
+    }
+
+    function launchTelegramLink(deepLink) {
+      if (!deepLink) return;
+      try {
+        const opened = window.open(deepLink, '_blank', 'noopener');
+        if (!opened) window.location.href = deepLink;
+      } catch (e) {
+        try { window.location.href = deepLink; } catch (_) {}
+      }
+    }
+
+    function startAbarAuthVpnWatch() {
+      if (abarAuthVpnTimer) clearTimeout(abarAuthVpnTimer);
+      const vpnBox = document.getElementById('abarAuthVpnBox');
+      if (vpnBox) vpnBox.classList.remove('open');
+      abarAuthVpnTimer = setTimeout(() => {
+        if (document.visibilityState === 'visible' && abarAuthLoginToken && !readAbarSession()) {
+          if (vpnBox) vpnBox.classList.add('open');
+          resetQuickTgButton();
+        }
+      }, 4500);
+    }
+
+    function startAbarAuthStatusPolling(token) {
+      if (!token) return;
+      abarAuthLoginToken = token;
+      if (abarAuthPollTimer) clearInterval(abarAuthPollTimer);
+      abarAuthPollTimer = setInterval(checkAbarAuthStatusOnce, 2000);
+    }
+
+    async function checkAbarAuthStatusOnce() {
+      if (!abarAuthLoginToken) return;
+      try {
+        const res = await fetch(`${ABARAUTH_API}/auth/status?login_token=${encodeURIComponent(abarAuthLoginToken)}&t=${Date.now()}`, {
+          cache: 'no-store'
+        });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && data.approved && data.session_token && data.profile) {
+          completeAbarAuthLogin(data.session_token, data.profile, true);
+          return;
+        }
+        if (data && data.denied) {
+          stopAbarAuthPolling();
+          abarAuthLoginToken = '';
+          resetQuickTgButton();
+          setAbarAuthStatus('درخواست ورود در تلگرام تایید نشد. دوباره تلاش کنید.', 'error');
+          return;
+        }
+        if (data && data.valid === false && !data.approved) {
+          stopAbarAuthPolling();
+          abarAuthLoginToken = '';
+          resetQuickTgButton();
+          setAbarAuthStatus('زمان درخواست ورود به پایان رسید. دوباره تلاش کنید.', 'warn');
+        }
+      } catch (e) {}
+    }
+
+    async function requestAbarAuthPhoneOtp() {
+      const inp = document.getElementById('abarAuthPhoneInput');
+      const btn = document.getElementById('btnAbarAuthPhoneOtp');
+      const rawPhone = normalizeAsciiDigits(inp ? inp.value : '').trim();
+      const digits = rawPhone.replace(/\D/g, '');
+      if (digits.length < 10) {
+        setAbarAuthStatus('لطفاً شماره موبایل معتبر وارد کنید.', 'error');
+        return;
+      }
+
+      if (btn) { btn.disabled = true; btn.textContent = 'در حال ارسال کد...'; }
+      setAbarAuthStatus('');
+      const vpnBox = document.getElementById('abarAuthVpnBox');
+      if (vpnBox) vpnBox.classList.remove('open');
+
+      try {
+        const res = await fetch(`${ABARAUTH_API}/auth/request-phone`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            phone: rawPhone,
+            app_id: ABARAUTH_APP_ID,
+            app_name: ABARAUTH_APP_NAME,
+            platform: 'mobile',
+            device_name: getAbarDeviceName()
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) {
+          setAbarAuthStatus(data.error || 'ارسال کد ممکن نشد. دوباره تلاش کنید.', 'error');
+          return;
+        }
+
+        abarAuthLoginToken = data.login_token || '';
+        if (data.sent_direct) {
+          const otpBox = document.getElementById('abarAuthOtpBox');
+          const otpInp = document.getElementById('abarAuthOtpInput');
+          if (otpBox) otpBox.classList.add('open');
+          if (otpInp) { otpInp.value = ''; setTimeout(() => otpInp.focus(), 120); }
+          setAbarAuthStatus('کد ۶ رقمی به تلگرام شما ارسال شد. کد را وارد کنید.', 'ok');
+          startAbarAuthStatusPolling(abarAuthLoginToken);
+        } else if (data.needs_telegram_bind && data.deep_link) {
+          setAbarAuthStatus('در حال انتقال به تلگرام برای اتصال شماره شما...', 'warn');
+          startAbarAuthStatusPolling(abarAuthLoginToken);
+          startAbarAuthVpnWatch();
+          launchTelegramLink(data.deep_link);
+        }
+      } catch (e) {
+        setAbarAuthStatus('ارتباط با سرویس ورود برقرار نشد. اینترنت یا فیلترشکن را بررسی کنید.', 'error');
+        if (vpnBox) vpnBox.classList.add('open');
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = 'دریافت کد تایید از تلگرام'; }
+      }
+    }
+
+    async function verifyAbarAuthOtp() {
+      const otpInp = document.getElementById('abarAuthOtpInput');
+      const btn = document.getElementById('btnAbarAuthVerifyOtp');
+      const code = normalizeAsciiDigits(otpInp ? otpInp.value : '').replace(/\D/g, '');
+      if (!abarAuthLoginToken) {
+        setAbarAuthStatus('ابتدا کد تایید جدید دریافت کنید.', 'error');
+        return;
+      }
+      if (code.length < 6) {
+        setAbarAuthStatus('لطفاً کد ۶ رقمی تلگرام را کامل وارد کنید.', 'error');
+        return;
+      }
+
+      if (btn) { btn.disabled = true; btn.textContent = 'در حال بررسی...'; }
+      try {
+        const res = await fetch(`${ABARAUTH_API}/auth/verify`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            login_token: abarAuthLoginToken,
+            otp_code: code
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.ok && data.verified && data.session_token && data.profile) {
+          completeAbarAuthLogin(data.session_token, data.profile, true);
+          return;
+        }
+        setAbarAuthStatus(data.error || 'کد وارد شده نادرست است.', 'error');
+        if (data.locked) {
+          abarAuthLoginToken = '';
+          stopAbarAuthPolling();
+        }
+      } catch (e) {
+        setAbarAuthStatus('خطا در بررسی کد. اتصال اینترنت را بررسی کنید.', 'error');
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = 'تایید کد ورود'; }
+      }
+    }
+
+    async function startAbarAuthQuickTelegram() {
+      const txt = document.getElementById('btnAbarAuthQuickTgText');
+      const vpnBox = document.getElementById('abarAuthVpnBox');
+      const otpBox = document.getElementById('abarAuthOtpBox');
+      if (vpnBox) vpnBox.classList.remove('open');
+      if (otpBox) otpBox.classList.remove('open');
+      if (txt) txt.textContent = 'در حال انتقال به تلگرام...';
+      setAbarAuthStatus('');
+
+      try {
+        const res = await fetch(`${ABARAUTH_API}/auth/request`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            app_id: ABARAUTH_APP_ID,
+            app_name: ABARAUTH_APP_NAME,
+            platform: 'mobile',
+            device_name: getAbarDeviceName()
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok || !data.deep_link) {
+          resetQuickTgButton();
+          setAbarAuthStatus(data.error || 'امکان شروع ورود با تلگرام نبود. دوباره تلاش کنید.', 'error');
+          if (vpnBox) vpnBox.classList.add('open');
+          return;
+        }
+        startAbarAuthStatusPolling(data.login_token);
+        startAbarAuthVpnWatch();
+        launchTelegramLink(data.deep_link);
+      } catch (e) {
+        resetQuickTgButton();
+        setAbarAuthStatus('ارتباط با سرویس ورود برقرار نشد. فیلترشکن را بررسی کنید.', 'error');
+        if (vpnBox) vpnBox.classList.add('open');
+      }
+    }
+
+    function renderAbarProfile(profile) {
+      const fullName = (profile && (profile.full_name || profile.first_name)) || 'مدیر کافه ندیمی';
+      const usernameRaw = profile && profile.telegram_username ? String(profile.telegram_username).replace(/^@/, '') : '';
+      const phoneRaw = profile && profile.phone ? String(profile.phone) : '';
+      const avatarUrl = profile && profile.avatar_url ? String(profile.avatar_url) : '';
+      const initialChar = fullName.trim().charAt(0) || 'ن';
+
+      const nameEl = document.getElementById('profileFullName');
+      const userEl = document.getElementById('profileUsernameLine');
+      const phoneEl = document.getElementById('profilePhoneLine');
+      const imgEl = document.getElementById('profileAvatarImg');
+      const fbEl = document.getElementById('profileAvatarFallback');
+      const logoutWrap = document.getElementById('profileLogoutWrap');
+
+      if (nameEl) nameEl.textContent = fullName;
+      if (userEl) userEl.textContent = usernameRaw ? `@${usernameRaw}` : (profile && profile.telegram_id ? `ID: ${profile.telegram_id}` : '@AbarAuthCoreBot');
+      if (phoneEl) {
+        if (phoneRaw) {
+          phoneEl.textContent = phoneRaw;
+          phoneEl.style.display = 'block';
+        } else {
+          phoneEl.style.display = 'none';
+        }
+      }
+      if (fbEl) fbEl.textContent = initialChar;
+      if (imgEl && fbEl) {
+        if (avatarUrl) {
+          imgEl.onerror = () => {
+            imgEl.style.display = 'none';
+            fbEl.style.display = 'block';
+          };
+          imgEl.onload = () => {
+            imgEl.style.display = 'block';
+            fbEl.style.display = 'none';
+          };
+          imgEl.src = avatarUrl;
+          imgEl.style.display = 'block';
+          fbEl.style.display = 'none';
+        } else {
+          imgEl.removeAttribute('src');
+          imgEl.style.display = 'none';
+          fbEl.style.display = 'block';
+        }
+      }
+      if (logoutWrap) logoutWrap.style.display = profile ? 'block' : 'none';
+    }
+
+    function completeAbarAuthLogin(sessionToken, profile, showWelcome = true) {
+      stopAbarAuthPolling();
+      abarAuthLoginToken = '';
+      resetQuickTgButton();
+
+      try {
+        localStorage.setItem(ABARAUTH_STORAGE_KEY, JSON.stringify({
+          session_token: sessionToken,
+          profile: profile || {},
+          savedAt: Date.now()
+        }));
+      } catch (e) {}
+
+      const authOv = document.getElementById('abarAuthOverlay');
+      if (authOv) authOv.classList.remove('open');
+      const vpnBox = document.getElementById('abarAuthVpnBox');
+      if (vpnBox) vpnBox.classList.remove('open');
+      const otpBox = document.getElementById('abarAuthOtpBox');
+      if (otpBox) otpBox.classList.remove('open');
+      setAbarAuthStatus('');
+
+      renderAbarProfile(profile);
+
+      if (showWelcome) {
+        const fullName = (profile && (profile.full_name || profile.first_name)) || 'کاربر گرامی';
+        const usernameRaw = profile && profile.telegram_username ? String(profile.telegram_username).replace(/^@/, '') : '';
+        const avatarUrl = profile && profile.avatar_url ? String(profile.avatar_url) : '';
+        const wName = document.getElementById('welcomeFullName');
+        const wUser = document.getElementById('welcomeUsername');
+        const wImg = document.getElementById('welcomeAvatarImg');
+        const wFb = document.getElementById('welcomeAvatarFallback');
+        const wOv = document.getElementById('abarWelcomeOverlay');
+
+        if (wName) wName.textContent = fullName;
+        if (wUser) wUser.textContent = usernameRaw ? `@${usernameRaw}` : '';
+        if (wFb) wFb.textContent = fullName.trim().charAt(0) || 'ن';
+        if (wImg && wFb) {
+          if (avatarUrl) {
+            wImg.onerror = () => { wImg.style.display = 'none'; wFb.style.display = 'block'; };
+            wImg.src = avatarUrl;
+            wImg.style.display = 'block';
+            wFb.style.display = 'none';
+          } else {
+            wImg.style.display = 'none';
+            wFb.style.display = 'block';
+          }
+        }
+        if (wOv) wOv.classList.add('open');
+      }
+    }
+
+    function dismissAbarWelcome() {
+      const wOv = document.getElementById('abarWelcomeOverlay');
+      if (wOv) wOv.classList.remove('open');
+      setTimeout(() => {
+        const activeBtn = document.querySelector('.nav-item.active');
+        if (activeBtn) updateNavPill(activeBtn);
+      }, 40);
+    }
+
+    async function refreshAbarProfileFromCloud(force = false) {
+      const session = readAbarSession();
+      if (!session || !session.session_token || !session.profile || !session.profile.telegram_id) return;
+      if (!force && Date.now() - abarAuthLastProfileRefresh < 30000) return;
+      abarAuthLastProfileRefresh = Date.now();
+
+      try {
+        const tid = encodeURIComponent(String(session.profile.telegram_id));
+        const res = await fetch(`${ABARAUTH_API}/users/profile?telegram_id=${tid}&app_id=${ABARAUTH_APP_ID}&refresh=1&t=${Date.now()}`, {
+          headers: { Authorization: `Bearer ${session.session_token}` },
+          cache: 'no-store'
+        });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && data.ok && data.profile) {
+          const merged = { ...session.profile, ...data.profile };
+          localStorage.setItem(ABARAUTH_STORAGE_KEY, JSON.stringify({
+            session_token: session.session_token,
+            profile: merged,
+            savedAt: Date.now()
+          }));
+          renderAbarProfile(merged);
+        }
+      } catch (e) {}
+    }
+
+    function logoutAbarAuth() {
+      stopAbarAuthPolling();
+      abarAuthLoginToken = '';
+      try { localStorage.removeItem(ABARAUTH_STORAGE_KEY); } catch (e) {}
+      renderAbarProfile(null);
+      closePanelSettings();
+      const authOv = document.getElementById('abarAuthOverlay');
+      if (authOv) authOv.classList.add('open');
+      const phoneInp = document.getElementById('abarAuthPhoneInput');
+      if (phoneInp) phoneInp.value = '';
+      onAbarAuthPhoneInput('');
+      setAbarAuthStatus('');
+      showToast('از حساب کاربری خارج شدید');
+    }
+
+    function bootAbarAuth() {
+      const session = readAbarSession();
+      const authOv = document.getElementById('abarAuthOverlay');
+      if (session && session.session_token && session.profile) {
+        if (authOv) authOv.classList.remove('open');
+        renderAbarProfile(session.profile);
+        refreshAbarProfileFromCloud(true);
+      } else {
+        if (authOv) authOv.classList.add('open');
+      }
+    }
 
     function renderBugReportsHistory() {
       const box = document.getElementById('bugReportsHistory');
       const badge = document.getElementById('bugReportCountBadge');
       let list = [];
       try { list = JSON.parse(localStorage.getItem('nadimi_bug_reports') || '[]'); } catch (e) {}
-      if (badge) badge.textContent = list.length > 0 ? `${list.length} ثبت‌شده` : 'ارسال';
+      if (badge) badge.textContent = list.length > 0 ? `${toFarsiDigits(list.length)} ثبت‌شده` : 'ارسال';
       if (!box) return;
       box.innerHTML = '';
       list.slice(-5).reverse().forEach(item => {
         const row = document.createElement('div');
-        row.style.cssText = 'display:flex; justify-content:space-between; align-items:center; gap:8px; background:rgba(0,0,0,0.22); border:1px solid var(--lg-border-subtle); padding:6px 10px; border-radius:10px; font-size:11px;';
+        row.style.cssText = 'display:flex; justify-content:space-between; align-items:center; gap:8px; background:var(--lg-bg-inner-item); border:1px solid var(--lg-border-subtle); padding:6px 10px; border-radius:10px; font-size:11px;';
         const txtSpan = document.createElement('span');
         txtSpan.style.cssText = 'color:var(--text-primary); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;';
         txtSpan.textContent = item.text;
@@ -3664,8 +4782,8 @@
       showToast('گزارش شما با موفقیت ثبت شد');
     }
 
-    // Restore saved mobile admin font scale silently on load
-    (function restoreAdminFontSize() {
+    // Restore saved mobile admin preferences silently on load
+    (function restoreAdminPreferences() {
       try {
         const savedSize = localStorage.getItem('nadimi_admin_font_size') || 'normal';
         document.body.classList.remove('admin-font-small', 'admin-font-large');
@@ -3674,6 +4792,10 @@
         document.querySelectorAll('#adminFontSizeGroup [data-admin-size]').forEach(b => {
           b.classList.toggle('active', b.getAttribute('data-admin-size') === savedSize);
         });
+        const savedPanelTheme = localStorage.getItem('nadimi_admin_panel_theme') || 'dark';
+        setPanelThemeMode(savedPanelTheme, true);
+        const savedPanelLang = localStorage.getItem('nadimi_admin_panel_lang') || 'fa';
+        setPanelLanguage(savedPanelLang, true);
       } catch (e) {}
     })();
 
@@ -3689,6 +4811,8 @@
       }
       if (e.key === 'Escape') {
         closeAddItemSheet();
+        closePanelSettings();
+        closeAvatarLightbox();
         const drawer = document.getElementById('headerSearchDrawer');
         if (drawer && drawer.classList.contains('open')) toggleHeaderSearch();
       }
@@ -3702,11 +4826,19 @@
     });
 
     renderBugReportsHistory();
+    bootAbarAuth();
     initApp();
-    setTimeout(() => {
-      const activeBtn = document.querySelector('.nav-item.active');
-      if (activeBtn) updateNavPill(activeBtn);
-    }, 50);
+    if (typeof requestAnimationFrame === 'function') {
+      requestAnimationFrame(() => {
+        const activeBtn = document.querySelector('.nav-item.active');
+        if (activeBtn) updateNavPill(activeBtn);
+      });
+    } else {
+      setTimeout(() => {
+        const activeBtn = document.querySelector('.nav-item.active');
+        if (activeBtn) updateNavPill(activeBtn);
+      }, 0);
+    }
 
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
