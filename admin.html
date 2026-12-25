@@ -1396,11 +1396,16 @@
   }
   .slider-ends-labels {
     display: flex;
+    flex-direction: row;
+    direction: ltr;
     justify-content: space-between;
     font-size: 10px;
     color: var(--text-secondary);
     font-weight: 700;
     margin-top: 2px;
+  }
+  .slider-ends-labels span {
+    direction: rtl;
   }
 
   /* Quick Shortcut Button to Open Nadimi Menu */
@@ -1817,8 +1822,9 @@
   }
 
   /* ================= FULL LIQUID GLASS UNIFICATION (ALL TABS, SLIDERS, CHIPS, ACCORDIONS) ================= */
-  /* 1. Control Center Glass Sliders */
+  /* 1. Control Center Glass Sliders (LTR fill direction matches thumb accurately) */
   .font-scale-slider {
+    direction: ltr !important;
     -webkit-appearance: none !important;
     appearance: none !important;
     width: 100% !important;
@@ -1864,6 +1870,10 @@
     background: var(--lg-bg-thin) !important;
     border: 1px solid var(--lg-border-color) !important;
     box-shadow: var(--lg-specular-rim) !important;
+  }
+  .theme-grid > .theme-card-choice:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-content: center;
   }
   .theme-card-choice, .font-chip {
     background: var(--lg-bg-thin) !important;
@@ -1952,7 +1962,7 @@
 
   <!-- Offline Warning Banner -->
   <div class="offline-banner" id="offlineBanner">
-    ⚠️ حالت آفلاین: تا زمان اتصال مجدد به اینترنت امکان ثبت تغییرات روی تلویزیون وجود ندارد.
+    حالت آفلاین: تغییرات در صف ذخیره شده و پس از اتصال خودکار ارسال می‌شوند.
   </div>
 
   <!-- Header -->
@@ -2105,7 +2115,7 @@
     <div class="settings-acc-card" id="accTvLayout">
       <div class="settings-acc-header" onclick="toggleSettingsAccordion('accTvLayout')">
         <div class="settings-acc-title-wrap">
-          <span>📺</span>
+          <svg class="lg-icon" style="color:#38bdf8;" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
           <span>حالت پخش منو روی تلویزیون</span>
         </div>
         <div class="settings-acc-meta">
@@ -2116,39 +2126,39 @@
       <div class="settings-acc-body">
         <!-- Mode Cards: Single Page vs Two-Page -->
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
-          <div class="theme-card-choice active" id="btnLayoutSingle" onclick="setDisplayLayout('single')" style="padding: 12px 8px; text-align: center; border-radius: 12px; cursor: pointer;">
-            <div style="font-size: 20px; margin-bottom: 4px;">🖥️</div>
-            <div style="font-weight: 900; font-size: 12.5px; color: var(--text-main);">تک‌صفحه‌ای</div>
-            <div style="font-size: 10px; color: var(--text-secondary); margin-top: 2px;">کل منو همزمان در ۱ صفحه</div>
+          <div class="theme-card-choice active" id="btnLayoutSingle" onclick="setDisplayLayout('single')" style="padding: 12px 8px; text-align: center; border-radius: 14px; cursor: pointer; flex-direction: column; gap: 4px;">
+            <svg class="lg-icon" style="width:22px;height:22px;color:var(--accent);" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            <div style="font-weight: 900; font-size: 12.5px; color: var(--text-primary);">تک‌صفحه‌ای</div>
+            <div style="font-size: 10px; color: var(--text-secondary);">کل منو همزمان در ۱ صفحه</div>
           </div>
 
-          <div class="theme-card-choice" id="btnLayoutTwoPage" onclick="setDisplayLayout('two_page')" style="padding: 12px 8px; text-align: center; border-radius: 12px; cursor: pointer;">
-            <div style="font-size: 20px; margin-bottom: 4px;">🔄</div>
-            <div style="font-weight: 900; font-size: 12.5px; color: var(--text-main);">چرخشی ۲ صفحه‌ای</div>
-            <div style="font-size: 10px; color: var(--text-secondary); margin-top: 2px;">اسلاید خودکار با تایمر</div>
+          <div class="theme-card-choice" id="btnLayoutTwoPage" onclick="setDisplayLayout('two_page')" style="padding: 12px 8px; text-align: center; border-radius: 14px; cursor: pointer; flex-direction: column; gap: 4px;">
+            <svg class="lg-icon" style="width:22px;height:22px;color:#38bdf8;" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+            <div style="font-weight: 900; font-size: 12.5px; color: var(--text-primary);">چرخشی ۲ صفحه‌ای</div>
+            <div style="font-size: 10px; color: var(--text-secondary);">اسلاید خودکار با تایمر</div>
           </div>
         </div>
 
         <!-- Two-Page Extra Controls -->
         <div id="twoPageOptionsBox" style="display: none; margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--card-border); flex-direction: column; gap: 10px;">
           <div class="font-size-header-row">
-            <span class="form-label" style="font-size: 11px;">⏱️ زمان توقف هر صفحه:</span>
+            <span class="form-label" style="font-size: 11px;">زمان توقف هر صفحه:</span>
             <span class="font-size-badge" id="pageRotateSecsBadge" style="color:#0f172a;">۱۲ ثانیه</span>
           </div>
 
           <input type="range" min="5" max="60" step="1" value="12" class="font-scale-slider" id="pageRotateSecsRange" oninput="onPageRotateSecondsChange(this.value)">
 
           <div class="font-presets-row">
-            <button class="font-preset-btn" onclick="setRotateSecondsPreset(7, this)">۷ ثانیه</button>
-            <button class="font-preset-btn" onclick="setRotateSecondsPreset(10, this)">۱۰ ثانیه</button>
-            <button class="font-preset-btn active" onclick="setRotateSecondsPreset(12, this)">۱۲ ثانیه</button>
-            <button class="font-preset-btn" onclick="setRotateSecondsPreset(15, this)">۱۵ ثانیه</button>
-            <button class="font-preset-btn" onclick="setRotateSecondsPreset(20, this)">۲۰ ثانیه</button>
-            <button class="font-preset-btn" onclick="setRotateSecondsPreset(30, this)">۳۰ ثانیه</button>
+            <button class="font-preset-btn" data-sec="7" onclick="setRotateSecondsPreset(7, this)">۷ ثانیه</button>
+            <button class="font-preset-btn" data-sec="10" onclick="setRotateSecondsPreset(10, this)">۱۰ ثانیه</button>
+            <button class="font-preset-btn active" data-sec="12" onclick="setRotateSecondsPreset(12, this)">۱۲ ثانیه</button>
+            <button class="font-preset-btn" data-sec="15" onclick="setRotateSecondsPreset(15, this)">۱۵ ثانیه</button>
+            <button class="font-preset-btn" data-sec="20" onclick="setRotateSecondsPreset(20, this)">۲۰ ثانیه</button>
+            <button class="font-preset-btn" data-sec="30" onclick="setRotateSecondsPreset(30, this)">۳۰ ثانیه</button>
           </div>
 
           <div style="margin-top: 4px;">
-            <span class="form-label" style="font-size: 11px; margin-bottom: 5px; display: block;">✨ نوع انیمیشن تعویض صفحات:</span>
+            <span class="form-label" style="font-size: 11px; margin-bottom: 5px; display: block;">نوع انیمیشن تعویض صفحات:</span>
             <div style="display: flex; gap: 6px;">
               <button class="cat-btn active" id="btnAnimFade" onclick="setTransitionEffect('fade')">محو شونده نرم</button>
               <button class="cat-btn" id="btnAnimSlide" onclick="setTransitionEffect('slide')">ورق زدن افقی</button>
@@ -2171,7 +2181,7 @@
     <div class="settings-acc-card" id="accTheme">
       <div class="settings-acc-header" onclick="toggleSettingsAccordion('accTheme')">
         <div class="settings-acc-title-wrap">
-          <span>🎨</span>
+          <svg class="lg-icon" style="color:#f472b6;" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
           <span>انتخاب تم رنگی و حالت نوری</span>
         </div>
         <div class="settings-acc-meta">
@@ -2180,7 +2190,7 @@
         </div>
       </div>
       <div class="settings-acc-body">
-        <span class="form-label" style="margin-bottom: 8px; display: block;">🎨 رنگ‌بندی اختصاصی منو و اپلیکیشن:</span>
+        <span class="form-label" style="margin-bottom: 8px; display: block;">رنگ‌بندی اختصاصی منو و اپلیکیشن:</span>
         <div class="theme-grid">
           <div class="theme-card-choice active" data-t="classic_grey" onclick="setAppTheme('classic_grey')">
             <span class="theme-preview-dot" style="background: linear-gradient(135deg, #7c8390, #ffffff); border: 1px solid #cbd5e1;"></span>
@@ -2243,7 +2253,7 @@
     <div class="settings-acc-card" id="accFont">
       <div class="settings-acc-header" onclick="toggleSettingsAccordion('accFont')">
         <div class="settings-acc-title-wrap">
-          <span>🔤</span>
+          <svg class="lg-icon" style="color:#a78bfa;" viewBox="0 0 24 24"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
           <span>فونت متن‌های منو</span>
         </div>
         <div class="settings-acc-meta">
@@ -2260,11 +2270,11 @@
         </div>
 
         <div style="margin-top: 14px; padding-top: 10px; border-top: 1px dashed rgba(255,255,255,0.12); display: flex; justify-content: space-between; align-items: center;">
-          <span style="font-size: 11px; color: var(--text-secondary); font-weight: 700;">📱 اندازه متن‌های همین پنل موبایل:</span>
-          <div style="display: flex; gap: 4px;">
-            <button class="cat-btn" onclick="setAdminFontSize('small')">فشرده</button>
-            <button class="cat-btn active" onclick="setAdminFontSize('normal')">عادی</button>
-            <button class="cat-btn" onclick="setAdminFontSize('large')">درشت</button>
+          <span style="font-size: 11px; color: var(--text-secondary); font-weight: 700;">اندازه متن‌های همین پنل موبایل:</span>
+          <div style="display: flex; gap: 4px;" id="adminFontSizeGroup">
+            <button class="cat-btn" data-admin-size="small" onclick="setAdminFontSize('small')">فشرده</button>
+            <button class="cat-btn active" data-admin-size="normal" onclick="setAdminFontSize('normal')">عادی</button>
+            <button class="cat-btn" data-admin-size="large" onclick="setAdminFontSize('large')">درشت</button>
           </div>
         </div>
       </div>
@@ -2274,7 +2284,7 @@
     <div class="settings-acc-card" id="accItemScale">
       <div class="settings-acc-header" onclick="toggleSettingsAccordion('accItemScale')">
         <div class="settings-acc-title-wrap">
-          <span>🏷️</span>
+          <svg class="lg-icon" style="color:#38bdf8;" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
           <span>اندازه نام آیتم‌ها و توضیحات</span>
         </div>
         <div class="settings-acc-meta">
@@ -2284,7 +2294,7 @@
       </div>
       <div class="settings-acc-body">
         <input type="range" min="70" max="160" step="5" value="100" class="font-scale-slider" id="itemNameScaleRange" oninput="onItemNameScaleChange(this.value)">
-        <div class="slider-ends-labels">
+        <div class="slider-ends-labels" style="direction:ltr;">
           <span>کوچک‌تر (۷۰٪)</span>
           <span>بزرگ‌تر (۱۶۰٪)</span>
         </div>
@@ -2295,7 +2305,7 @@
     <div class="settings-acc-card" id="accPriceScale">
       <div class="settings-acc-header" onclick="toggleSettingsAccordion('accPriceScale')">
         <div class="settings-acc-title-wrap">
-          <span>💰</span>
+          <svg class="lg-icon" style="color:#10b981;" viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
           <span>اندازه اعداد و ارقام قیمت‌ها</span>
         </div>
         <div class="settings-acc-meta">
@@ -2305,7 +2315,7 @@
       </div>
       <div class="settings-acc-body">
         <input type="range" min="70" max="180" step="5" value="100" class="font-scale-slider" id="priceNumScaleRange" oninput="onPriceNumScaleChange(this.value)">
-        <div class="slider-ends-labels">
+        <div class="slider-ends-labels" style="direction:ltr;">
           <span>کوچک‌تر (۷۰٪)</span>
           <span>بزرگ‌تر (۱۸۰٪)</span>
         </div>
@@ -2316,7 +2326,7 @@
     <div class="settings-acc-card" id="accCatTitleScale">
       <div class="settings-acc-header" onclick="toggleSettingsAccordion('accCatTitleScale')">
         <div class="settings-acc-title-wrap">
-          <span>🎯</span>
+          <svg class="lg-icon" style="color:#f59e0b;" viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h6"/></svg>
           <span>اندازه عناوین و هدرهای دسته‌ها</span>
         </div>
         <div class="settings-acc-meta">
@@ -2326,14 +2336,14 @@
       </div>
       <div class="settings-acc-body">
         <input type="range" min="70" max="180" step="5" value="100" class="font-scale-slider" id="catTitleScaleRange" oninput="onCatTitleScaleChange(this.value)">
-        <div class="slider-ends-labels">
+        <div class="slider-ends-labels" style="direction:ltr;">
           <span>کوچک‌تر (۷۰٪)</span>
           <span>بزرگ‌تر (۱۸۰٪)</span>
         </div>
       </div>
     </div>
 
-    <!-- ACCORDION 7: BUG REPORT (ABARCORE Standard - Offline Queue Safe) -->
+    <!-- ACCORDION 7: BUG REPORT (ABARCORE Standard - Offline Queue Safe + History) -->
     <div class="settings-acc-card" id="accBugReport">
       <div class="settings-acc-header" onclick="toggleSettingsAccordion('accBugReport')">
         <div class="settings-acc-title-wrap">
@@ -2348,6 +2358,7 @@
       <div class="settings-acc-body">
         <textarea id="bugReportInput" class="lg-recessed-input" rows="3" placeholder="توضیح کوتاه مشکل یا پیشنهاد..." style="resize:none; margin-bottom:10px;"></textarea>
         <button class="action-btn lg-pressable" onclick="submitBugReport()">ثبت گزارش</button>
+        <div id="bugReportsHistory" style="display:flex; flex-direction:column; gap:6px; margin-top:10px;"></div>
       </div>
     </div>
 
@@ -2975,24 +2986,13 @@
       }
     }
 
-    function markDirty() {
-      const lEl = document.getElementById('inpLightStart');
-      const dEl = document.getElementById('inpDarkStart');
-      appState.schedule = {
-        lightStart: (lEl && lEl.value) ? lEl.value : '08:00',
-        darkStart: (dEl && dEl.value) ? dEl.value : '18:00'
-      };
-      showToast('⏰ زمان‌بندی روز و شب ذخیره شد');
-      sendPartialUpdate({ schedule: appState.schedule }, 30);
-    }
-
     function setFontChoice(font, el) {
       appState.fontFamily = font;
       document.querySelectorAll('.font-chip').forEach(c => c.classList.remove('active'));
       if (el) el.classList.add('active');
       const sumEl = document.getElementById('accFontSummary');
       if (sumEl) sumEl.innerText = FONT_LABELS[font] || font;
-      showToast('🔤 قلم تلویزیون: «' + (FONT_LABELS[font] || font) + '»');
+      showToast('قلم تلویزیون: «' + (FONT_LABELS[font] || font) + '»');
       sendPartialUpdate({ fontFamily: font }, 0);
     }
 
@@ -3084,7 +3084,7 @@
 
     function manualTvPageSwitch(pageIdx) {
       if (navigator.vibrate) navigator.vibrate(30);
-      showToast('📄 نمایش صفحه ' + pageIdx + ' روی تلویزیون');
+      showToast('نمایش صفحه ' + pageIdx + ' روی تلویزیون');
       sendPartialUpdate({ manualPageSelect: pageIdx, manualPageSelectId: Date.now() }, 0);
     }
 
@@ -3098,6 +3098,9 @@
       document.body.classList.remove('admin-font-small', 'admin-font-large');
       if (size === 'small') document.body.classList.add('admin-font-small');
       if (size === 'large') document.body.classList.add('admin-font-large');
+      document.querySelectorAll('#adminFontSizeGroup [data-admin-size]').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-admin-size') === size);
+      });
       try { localStorage.setItem('nadimi_admin_font_size', size); } catch (e) {}
       showToast('اندازه متن پنل تنظیم شد');
     }
@@ -3305,12 +3308,12 @@
     let syncPulseTimer = null;
     function showSyncPulse() {
       setSyncBadgeState('synced');
-      const dot = document.getElementById('syncPulseDot');
-      if (!dot) return;
-      dot.classList.add('pulsing');
+      const badge = document.getElementById('syncStatusBadge');
+      if (!badge) return;
+      badge.classList.add('pulsing');
       if (syncPulseTimer) clearTimeout(syncPulseTimer);
       syncPulseTimer = setTimeout(() => {
-        dot.classList.remove('pulsing');
+        badge.classList.remove('pulsing');
         syncPulseTimer = null;
       }, 650);
     }
@@ -3416,11 +3419,6 @@
         const key = inp.id.replace('inp_', '');
         appState.prices[key] = parseInt(inp.value, 10) || 0;
       });
-
-      const lightEl = document.getElementById('inpLightStart');
-      const darkEl = document.getElementById('inpDarkStart');
-      if (lightEl) appState.schedule.lightStart = lightEl.value || '08:00';
-      if (darkEl) appState.schedule.darkStart = darkEl.value || '18:00';
 
       try {
         const res = await fetch('/api/prices', {
@@ -3532,7 +3530,7 @@
         const badge = document.getElementById('pageRotateSecsBadge');
         if (badge) badge.innerText = `${d.pageRotateSeconds} ثانیه`;
         document.querySelectorAll('#twoPageOptionsBox .font-preset-btn').forEach(b => {
-          b.classList.toggle('active', b.textContent.includes(String(d.pageRotateSeconds)));
+          b.classList.toggle('active', b.getAttribute('data-sec') === String(d.pageRotateSeconds));
         });
       }
       if (d.transitionEffect) {
@@ -3543,12 +3541,6 @@
         if (btnFade) btnFade.classList.toggle('active', d.transitionEffect === 'fade');
         if (btnSlide) btnSlide.classList.toggle('active', d.transitionEffect === 'slide');
         if (btnZoom) btnZoom.classList.toggle('active', d.transitionEffect === 'zoom');
-      }
-      if (d.schedule) {
-        const lEl = document.getElementById('inpLightStart');
-        const dEl = document.getElementById('inpDarkStart');
-        if (lEl) lEl.value = d.schedule.lightStart || '08:00';
-        if (dEl) dEl.value = d.schedule.darkStart || '18:00';
       }
 
       if (preserveScrollAndInputs && d.prices) {
@@ -3632,6 +3624,29 @@
       }
     });
 
+    function renderBugReportsHistory() {
+      const box = document.getElementById('bugReportsHistory');
+      const badge = document.getElementById('bugReportCountBadge');
+      let list = [];
+      try { list = JSON.parse(localStorage.getItem('nadimi_bug_reports') || '[]'); } catch (e) {}
+      if (badge) badge.textContent = list.length > 0 ? `${list.length} ثبت‌شده` : 'ارسال';
+      if (!box) return;
+      box.innerHTML = '';
+      list.slice(-5).reverse().forEach(item => {
+        const row = document.createElement('div');
+        row.style.cssText = 'display:flex; justify-content:space-between; align-items:center; gap:8px; background:rgba(0,0,0,0.22); border:1px solid var(--lg-border-subtle); padding:6px 10px; border-radius:10px; font-size:11px;';
+        const txtSpan = document.createElement('span');
+        txtSpan.style.cssText = 'color:var(--text-primary); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;';
+        txtSpan.textContent = item.text;
+        const stSpan = document.createElement('span');
+        stSpan.style.cssText = 'color:#fbbf24; font-weight:800; flex-shrink:0;';
+        stSpan.textContent = 'ثبت‌شده';
+        row.appendChild(txtSpan);
+        row.appendChild(stSpan);
+        box.appendChild(row);
+      });
+    }
+
     function submitBugReport() {
       const inp = document.getElementById('bugReportInput');
       const text = (inp && inp.value ? inp.value : '').trim();
@@ -3645,10 +3660,24 @@
         localStorage.setItem('nadimi_bug_reports', JSON.stringify(list));
       } catch (e) {}
       if (inp) inp.value = '';
+      renderBugReportsHistory();
       showToast('گزارش شما با موفقیت ثبت شد');
     }
 
-    // ABARCORE Native PWA Locks (Disable Zoom, Drag & Raw Context Menu)
+    // Restore saved mobile admin font scale silently on load
+    (function restoreAdminFontSize() {
+      try {
+        const savedSize = localStorage.getItem('nadimi_admin_font_size') || 'normal';
+        document.body.classList.remove('admin-font-small', 'admin-font-large');
+        if (savedSize === 'small') document.body.classList.add('admin-font-small');
+        if (savedSize === 'large') document.body.classList.add('admin-font-large');
+        document.querySelectorAll('#adminFontSizeGroup [data-admin-size]').forEach(b => {
+          b.classList.toggle('active', b.getAttribute('data-admin-size') === savedSize);
+        });
+      } catch (e) {}
+    })();
+
+    // ABARCORE Native PWA Locks (Disable Zoom, Drag & Raw Context Menu + ESC to close overlays)
     document.addEventListener('gesturestart', (e) => e.preventDefault(), { passive: false });
     document.addEventListener('gesturechange', (e) => e.preventDefault(), { passive: false });
     document.addEventListener('wheel', (e) => {
@@ -3657,6 +3686,11 @@
     document.addEventListener('keydown', (e) => {
       if ((e.ctrlKey || e.metaKey) && (e.key === '+' || e.key === '-' || e.key === '=' || e.key === '0')) {
         e.preventDefault();
+      }
+      if (e.key === 'Escape') {
+        closeAddItemSheet();
+        const drawer = document.getElementById('headerSearchDrawer');
+        if (drawer && drawer.classList.contains('open')) toggleHeaderSearch();
       }
     });
     document.addEventListener('dragstart', (e) => {
@@ -3667,6 +3701,7 @@
       e.preventDefault();
     });
 
+    renderBugReportsHistory();
     initApp();
     setTimeout(() => {
       const activeBtn = document.querySelector('.nav-item.active');
