@@ -246,11 +246,11 @@ cMUFhysuOFw52fJ/oBMT1Q+BH4AAAAAASUVORK5CYII=
             <key>IsRemovable</key>
             <true/>
             <key>Label</key>
-            <string>کافه ندیمی</string>
+            <string>ABARNADIM</string>
             <key>PayloadDescription</key>
-            <string>مدیریت هوشمند منوی کافه ندیمی</string>
+            <string>مدیریت هوشمند منوی کافه ندیمی (ABARNADIM)</string>
             <key>PayloadDisplayName</key>
-            <string>کافه ندیمی</string>
+            <string>ABARNADIM</string>
             <key>PayloadIdentifier</key>
             <string>com.nadimicafe.abarapp.webclip</string>
             <key>PayloadType</key>
@@ -266,9 +266,9 @@ cMUFhysuOFw52fJ/oBMT1Q+BH4AAAAAASUVORK5CYII=
         </dict>
     </array>
     <key>PayloadDescription</key>
-    <string>پروفایل نصب وب‌اپلیکیشن ABARAPP کافه ندیمی روی آیفون</string>
+    <string>پروفایل نصب وب‌اپلیکیشن ABARNADIM کافه ندیمی روی آیفون</string>
     <key>PayloadDisplayName</key>
-    <string>ABARAPP</string>
+    <string>ABARNADIM</string>
     <key>PayloadIdentifier</key>
     <string>com.nadimicafe.abarapp</string>
     <key>PayloadOrganization</key>

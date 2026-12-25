@@ -1,8 +1,8 @@
 {
   "id": "/admin",
-  "name": "کافه ندیمی - مدیریت منو",
-  "short_name": "کافه ندیمی",
-  "description": "سیستم مدیریت زنده منوی کافه ندیمی",
+  "name": "ABARNADIM",
+  "short_name": "ABARNADIM",
+  "description": "پنل مدیریت زنده منوی کافه ندیمی (ABARNADIM)",
   "start_url": "/admin",
   "scope": "/",
   "display": "standalone",
